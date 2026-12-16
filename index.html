@@ -203,6 +203,22 @@
     {
      "@type": "City",
      "name": "Sherman Oaks"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Orange County, California"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Ventura County, California"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Riverside County, California"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "San Bernardino County, California"
     }
    ]
   },
@@ -223,626 +239,12 @@
 </script>
 <link rel="preload" href="fonts/f1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/local.css">
-<link rel="stylesheet" href="fonts/preview.css">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<style>
-  :root{
-    --ink:#0F0F10;
-    --char:#18181A;
-    --graphite:#26262A;
-    --steel:#62666D;
-    --mist:#A4A8AE;
-    --paper:#F4F3F0;
-    --bone:#EAE8E3;
-    --line:#DDDAD3;
-    --white:#FFFFFF;
-    --orange:#D84315;
-    --orange-dk:#B3360E;
-    --orange-lt:#FF7442;
-    --line-dark:rgba(255,255,255,.12);
-    --sans:'Archivo','Segoe UI',Arial,sans-serif;
-    --mono:'IBM Plex Mono',Consolas,monospace;
-    --wrap:1280px;
-    --ease:cubic-bezier(.2,.7,.2,1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--white);font-family:var(--sans);font-weight:400;color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;}
-  img{display:block;max-width:100%;}
-  a{text-decoration:none;color:inherit;}
-  button,input,select,textarea{font:inherit;color:inherit;}
-  button{cursor:pointer;}
-  svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;}
-  .wrap{width:min(var(--wrap),100% - 48px);margin:0 auto;}
-  :focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
-
-  /* ---------- shared ---------- */
-  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-dk);}
-  .eyebrow::before{content:"";width:28px;height:2px;background:var(--orange);}
-  .on-dark .eyebrow{color:var(--orange-lt);}
-  h1,h2,h3,h4{font-family:var(--sans);font-weight:800;font-stretch:112%;line-height:1.02;letter-spacing:-.015em;color:var(--ink);}
-  .on-dark h1,.on-dark h2,.on-dark h3,.on-dark h4{color:var(--white);}
-  h2{font-size:clamp(32px,4vw,52px);text-transform:uppercase;margin-top:16px;}
-  h2 span,h1 span{color:var(--orange);}
-  .on-dark h2 span,.on-dark h1 span{color:var(--orange-lt);}
-  h3{font-size:21px;letter-spacing:-.005em;font-stretch:105%;font-weight:700;line-height:1.2;}
-  .sub{color:var(--steel);font-size:18px;max-width:620px;margin-top:18px;}
-  .on-dark .sub{color:#B9BCC1;}
-  .center{text-align:center;}
-  .center .sub{margin-left:auto;margin-right:auto;}
-  .note{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--steel);}
-  .on-dark .note{color:#8C9097;}
-  .section{padding:clamp(80px,9vw,124px) 0;}
-  .paper{background:var(--paper);}
-  .ink{background:var(--ink);color:var(--white);}
-  .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px;}
-  .mono{font-family:var(--mono);}
-
-  .btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:var(--sans);font-weight:700;font-stretch:108%;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:17px 28px;min-height:54px;border-radius:2px;color:var(--white);background:var(--orange);border:1px solid var(--orange);transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);white-space:nowrap;}
-  .btn svg.i{width:18px;height:18px;transition:transform .25s var(--ease);}
-  /* hover shine: a light sweep across the face plus a diamond glint in the corner */
-  .btn::after{content:"";position:absolute;z-index:1;top:-30%;bottom:-30%;left:-80%;width:50%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.16) 30%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.16) 70%,rgba(255,255,255,0) 100%);transform:skewX(-20deg);pointer-events:none;}
-  .btn:hover::after{left:135%;transition:left .8s cubic-bezier(.3,.6,.2,1);}
-  .btn::before{content:"";position:absolute;z-index:2;top:6px;right:8px;width:11px;height:11px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 3px rgba(255,255,255,.9));opacity:0;transform:scale(0) rotate(-45deg);transition:opacity .2s,transform .3s var(--ease);pointer-events:none;}
-  .btn:hover::before{opacity:1;transform:scale(1) rotate(45deg);transition-delay:.35s;animation:glint 1.6s ease-in-out .65s infinite;}
-  @keyframes glint{0%,100%{transform:scale(1) rotate(45deg);opacity:1;}50%{transform:scale(.45) rotate(90deg);opacity:.55;}}
-  .btn:hover{background:var(--orange);border-color:#FF9A6B;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 3px rgba(255,116,66,.22),0 12px 28px -8px rgba(216,67,21,.75),0 0 26px rgba(255,116,66,.45);}
-  .btn:active{transform:translateY(0);}
-  .btn:hover svg.i.arr{transform:translateX(4px);}
-  .btn.dark{background:var(--ink);border-color:var(--ink);}
-  .btn.dark:hover{background:var(--graphite);border-color:var(--graphite);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 26px -10px rgba(15,15,16,.6);}
-  .btn.line{background:transparent;color:var(--ink);border-color:var(--ink);}
-  .btn.line:hover{background:var(--ink);color:var(--white);box-shadow:0 12px 26px -10px rgba(15,15,16,.5);}
-  .btn.line-light{background:transparent;color:var(--white);border-color:rgba(255,255,255,.45);}
-  .btn.line-light:hover{background:var(--white);color:var(--ink);border-color:var(--white);box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 26px rgba(255,255,255,.3);}
-  .btn.line:hover::before,.btn.line-light:hover::before{background:var(--orange);filter:drop-shadow(0 0 3px rgba(255,116,66,.8));}
-  .btn.line-light::after{background:linear-gradient(100deg,rgba(216,67,21,0) 0%,rgba(216,67,21,.12) 35%,rgba(255,255,255,.55) 50%,rgba(216,67,21,.12) 65%,rgba(216,67,21,0) 100%);}
-  .btn.block{width:100%;}
-  .link{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-dk);display:inline-flex;align-items:center;gap:8px;transition:gap .25s var(--ease);}
-  .link svg.i{width:16px;height:16px;}
-  .link:hover{gap:12px;}
-  .on-dark .link{color:var(--orange-lt);}
-
-  /* ---------- top bar ---------- */
-  .topbar{background:var(--ink);color:#B9BCC1;font-size:13px;}
-  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:40px;}
-  .topbar .perks{display:flex;gap:26px;}
-  .topbar .perks span{display:inline-flex;align-items:center;gap:8px;}
-  .topbar .perks svg.i{width:15px;height:15px;color:var(--orange-lt);}
-  .topbar .right{display:flex;gap:22px;align-items:center;}
-  .topbar a{color:var(--white);font-weight:600;}
-  .topbar a:hover{color:var(--orange-lt);}
-
-  /* ---------- nav ---------- */
-  .nav{position:sticky;top:0;z-index:60;background:var(--white);border-bottom:1px solid var(--line);transition:box-shadow .25s var(--ease);}
-  .nav.scrolled{box-shadow:0 10px 30px rgba(15,15,16,.08);}
-  .nav .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px;}
-  .nav .logo img{height:58px;width:auto;}
-  .nav .links{display:flex;align-items:stretch;gap:4px;height:100%;}
-  .nav .links > a,.nav .links > .has-mega > button{display:flex;align-items:center;gap:6px;padding:0 14px;font-size:15px;font-weight:600;color:var(--ink);background:none;border:0;position:relative;height:100%;}
-  .nav .links > a::after,.nav .links > .has-mega > button::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease);}
-  .nav .links > a:hover::after,.nav .has-mega:hover > button::after,.nav .has-mega:focus-within > button::after{transform:scaleX(1);}
-  .nav .has-mega > button svg.i{width:14px;height:14px;transition:transform .25s var(--ease);}
-  .nav .has-mega:hover > button svg.i{transform:rotate(180deg);}
-  .nav .tools{display:flex;align-items:center;gap:10px;}
-  .icon-btn{position:relative;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--white);border-radius:2px;color:var(--ink);transition:border-color .2s;}
-  .icon-btn:hover{border-color:var(--ink);}
-  .icon-btn .count{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--orange);color:var(--white);font-family:var(--mono);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease);}
-  .icon-btn .count.bump{transform:scale(1.35);}
-  .nav .phone{display:flex;flex-direction:column;line-height:1.2;margin:0 8px 0 6px;}
-  .nav .phone small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);}
-  .nav .phone a{font-weight:700;font-size:16px;}
-  .nav .btn{min-height:46px;padding:12px 20px;font-size:13px;}
-  .burger{display:none;}
-
-  /* mega menu */
-  .has-mega{position:static;}
-  .mega{position:absolute;left:0;right:0;top:100%;background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 30px 50px rgba(15,15,16,.12);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;}
-  .has-mega:hover .mega,.has-mega:focus-within .mega{opacity:1;visibility:visible;transform:none;}
-  .mega .wrap{display:grid;grid-template-columns:repeat(4,1fr) 1.25fr;gap:36px;padding:38px 0 42px;}
-  .mega h4{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);margin-bottom:14px;font-stretch:100%;}
-  .mega ul{list-style:none;display:grid;gap:9px;}
-  .mega li a{font-size:15px;font-weight:500;color:var(--ink);transition:color .2s;}
-  .mega li a:hover{color:var(--orange-dk);}
-  .mega .all{margin-top:18px;display:inline-flex;}
-  .mega .feat{position:relative;border-radius:2px;overflow:hidden;min-height:230px;color:var(--white);display:flex;align-items:flex-end;}
-  .mega .feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .mega .feat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,16,0) 30%,rgba(15,15,16,.85));}
-  .mega .feat div{position:relative;z-index:1;padding:22px;}
-  .mega .feat strong{display:block;font-size:20px;font-weight:800;font-stretch:110%;text-transform:uppercase;line-height:1.1;}
-  .mega .feat span{font-family:var(--mono);font-size:12px;color:#E0E2E5;}
-
-  /* mobile panel */
-  .mpanel{display:none;}
-
-  /* ---------- hero ---------- */
-  .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,50%);background:var(--ink);color:var(--white);min-height:min(calc(100vh - 128px),820px);}
-  .hero .copy{padding:60px 48px 52px max(24px,calc((100vw - var(--wrap)) / 2));display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
-  .hero h1{font-size:clamp(38px,3.5vw,50px);text-transform:uppercase;margin-top:20px;line-height:1.02;}
-  .hero h1 span{display:block;font-size:.54em;line-height:1.14;margin-top:.45em;}
-  .hero .sub{font-size:17.5px;max-width:580px;margin-top:20px;color:#C3C6CB;}
-  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;}
-  .hero .pick{margin-top:34px;padding-top:22px;border-top:1px solid var(--line-dark);}
-  .hero .pick p{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8C9097;margin-bottom:14px;}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;}
-  .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:40px;font-size:13.5px;font-weight:600;color:#E8E9EB;background:rgba(255,255,255,.03);transition:border-color .2s,background .2s,color .2s;}
-  .chip svg.i{width:16px;height:16px;color:var(--orange-lt);}
-  .chip:hover{border-color:var(--orange-lt);background:rgba(216,67,21,.14);color:var(--white);}
-  .hero .media{position:relative;overflow:hidden;}
-  .hero .media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 45%;}
-  .hero .media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ink) 0%,rgba(15,15,16,0) 14%);}
-  .hero .tag{position:absolute;z-index:2;left:36px;bottom:36px;right:36px;max-width:400px;background:rgba(15,15,16,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-dark);border-left:3px solid var(--orange);padding:18px 20px;display:flex;gap:16px;align-items:center;}
-  .hero .tag .ic{width:52px;height:52px;flex:none;border:1px solid var(--line-dark);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--orange-lt);}
-  .hero .tag .ic svg.i{width:24px;height:24px;}
-  .hero .tag small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8C9097;}
-  .hero .tag strong{display:block;font-size:16px;font-weight:700;line-height:1.3;margin:2px 0 4px;}
-  .hero .tag a{font-family:var(--mono);font-size:12.5px;color:var(--orange-lt);font-weight:600;}
-
-  /* ---------- client logos ---------- */
-  .clients{background:var(--white);border-bottom:1px solid var(--line);}
-  .clients .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:14px 44px;padding:26px 0 20px;}
-  .clients .lbl{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);white-space:nowrap;}
-  .clients ul{list-style:none;flex:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 30px;}
-  .clients li{font-size:21px;font-weight:800;font-stretch:115%;letter-spacing:.01em;text-transform:uppercase;color:#A2A5AA;white-space:nowrap;}
-  .clients .note{flex-basis:100%;}
-
-  /* ---------- about / written content ---------- */
-  .about .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:start;}
-  .about .copy p{color:var(--steel);font-size:17px;margin-top:16px;}
-  .about .copy p:first-of-type{margin-top:22px;}
-  .about .types{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .about .types h3{grid-column:1/-1;font-size:13px;font-family:var(--mono);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:6px;font-stretch:100%;}
-
-  /* ---------- steps strip ---------- */
-  .steps{background:var(--white);border-bottom:1px solid var(--line);}
-  .steps .wrap{display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;}
-  .step{padding:34px 26px 32px 0;display:flex;gap:16px;align-items:flex-start;border-right:1px solid var(--line);margin-right:26px;}
-  .step .n{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--orange-dk);letter-spacing:.08em;padding-top:3px;}
-  .step strong{display:block;font-size:17px;font-weight:700;font-stretch:105%;line-height:1.25;}
-  .step span{display:block;font-size:14.5px;color:var(--steel);line-height:1.5;margin-top:4px;}
-  .step-install{padding:26px 0 26px 4px;display:flex;align-items:center;}
-  .step-install a{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:16px 18px;border-radius:2px;width:100%;transition:border-color .2s;}
-  .step-install a:hover{border-color:var(--orange);}
-  .step-install svg.i{width:30px;height:30px;color:var(--orange);}
-  .step-install strong{display:block;font-size:15px;font-weight:700;line-height:1.3;}
-  .step-install span{display:block;font-size:13.5px;color:var(--steel);line-height:1.45;}
-
-  /* ---------- shop ---------- */
-  .filters{display:flex;gap:8px;flex-wrap:wrap;}
-  .filter{padding:10px 18px;border:1px solid var(--line);background:var(--white);border-radius:40px;font-size:14px;font-weight:600;color:var(--steel);transition:all .2s;}
-  .filter:hover{border-color:var(--ink);color:var(--ink);}
-  .filter.on{background:var(--ink);border-color:var(--ink);color:var(--white);}
-  .grid-shop{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
-  .pcard{background:var(--white);border:1px solid var(--line);border-radius:2px;display:flex;flex-direction:column;transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease);}
-  .pcard:hover{border-color:#C9C5BC;box-shadow:0 22px 40px -22px rgba(15,15,16,.35);transform:translateY(-3px);}
-  .pcard[hidden]{display:none;}
-  .pcard .ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--bone);}
-  .pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease);}
-  .pcard:hover .ph img{transform:scale(1.05);}
-  .badge{position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;background:var(--white);color:var(--ink);border-radius:2px;}
-  .badge.hot{background:var(--orange);color:var(--white);}
-  .badge.dark{background:var(--ink);color:var(--white);}
-  .pcard .bd{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1;}
-  .pcard h3{font-size:18px;}
-  .pcard .spec{font-size:14px;color:var(--steel);margin-top:6px;line-height:1.45;flex:1;}
-  .pcard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}
-  .price{font-family:var(--mono);font-size:13px;color:var(--steel);}
-  .price b{font-size:17px;color:var(--ink);font-weight:600;}
-  .pcard .go{width:38px;height:38px;border-radius:50%;background:var(--paper);display:inline-flex;align-items:center;justify-content:center;transition:background .2s,color .2s;}
-  .pcard .go svg.i{width:16px;height:16px;}
-  .pcard:hover .go{background:var(--orange);color:var(--white);}
-  .pcard.custom{background:var(--ink);color:var(--white);border-color:var(--ink);justify-content:space-between;padding:28px 24px;}
-  .pcard.custom h3{color:var(--white);font-size:24px;text-transform:uppercase;font-stretch:112%;font-weight:800;line-height:1.05;margin-top:18px;}
-  .pcard.custom p{color:#B9BCC1;font-size:15px;margin-top:12px;}
-  .pcard.custom svg.big{width:44px;height:44px;color:var(--orange-lt);}
-  .shop-note{margin-top:26px;}
-
-  /* ---------- build & price: flat cut letter estimator ---------- */
-  .est{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:48px;}
-  .est-left{position:sticky;top:112px;}
-  .est-stage{position:relative;aspect-ratio:16/10;background:radial-gradient(ellipse at 50% 0%,#F7F5F0 0%,#E9E6DF 62%,#DAD6CC 100%);border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;}
-  .pv-wrap{position:relative;z-index:1;max-width:84%;text-align:center;transition:transform .6s var(--ease);}
-  .est-stage[data-view="3d"] .pv-wrap{transform:perspective(900px) rotateY(-26deg) rotateX(7deg);}
-  .pv-line{display:block;line-height:1.12;white-space:nowrap;color:transparent;-webkit-background-clip:text;background-clip:text;transition:font-size .3s var(--ease);}
-  .dim-w{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:#77746D;white-space:nowrap;}
-  .dim-w::before,.dim-w::after{content:"";width:64px;height:1px;background:#B7B3AA;}
-  .dim-h{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:#77746D;}
-  .dim-h::before,.dim-h::after{content:"";width:1px;height:34px;background:#B7B3AA;}
-  .dim-h span{writing-mode:vertical-rl;transform:rotate(180deg);}
-  .est-cap{position:absolute;z-index:2;left:12px;bottom:12px;max-width:calc(100% - 180px);background:rgba(255,255,255,.9);padding:5px 9px;font-size:12px;line-height:1.4;color:var(--steel);border-radius:2px;}
-  .views{position:absolute;z-index:2;right:12px;bottom:12px;display:flex;border:1px solid var(--ink);background:var(--white);}
-  .views button{border:0;background:transparent;padding:7px 12px;font-size:13px;font-weight:600;}
-  .views button.on{background:var(--ink);color:var(--white);}
-  .est-disc{font-size:12.5px;color:var(--steel);text-align:center;padding:10px 16px;border:1px solid var(--line);border-top:0;line-height:1.45;}
-  .est-specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px;}
-  .est-specs div{border:1px solid var(--line);padding:14px 14px 12px;}
-  .est-specs b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);font-weight:600;}
-  .est-specs span{display:block;font-size:14px;font-weight:600;line-height:1.35;margin-top:6px;}
-  .est-panel{border:1px solid var(--line);background:var(--white);}
-  .estep{padding:20px 22px;border-bottom:1px solid var(--line);}
-  .estep-h{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
-  .sbadge{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;background:var(--ink);color:var(--white);padding:4px 7px;white-space:nowrap;}
-  .estep-h strong{font-size:15.5px;font-weight:700;line-height:1.3;}
-  .estep-h a{margin-left:auto;font-size:13px;font-weight:600;color:var(--orange-dk);white-space:nowrap;}
-  .estep-h a:hover{text-decoration:underline;}
-  .estep .field{height:46px;font-size:15px;}
-  .addline{background:none;border:0;color:var(--orange-dk);font-size:13.5px;font-weight:600;margin-top:10px;padding:0;}
-  .xline{display:flex;gap:8px;margin-top:8px;}
-  .xline button{width:46px;flex:none;border:1px solid var(--line);background:var(--white);color:var(--steel);}
-  .xline button svg.i{width:16px;height:16px;}
-  .upnote{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--orange-dk);margin-top:10px;}
-  .tog2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .tog2 button,.tabs3 button{min-height:48px;border:1px solid var(--line);background:var(--white);font-size:14.5px;font-weight:600;transition:border-color .2s,background .2s,color .2s;}
-  .tog2 button:hover,.tabs3 button:hover,.mcard:hover{border-color:var(--ink);}
-  .tog2 button.on{background:var(--ink);border-color:var(--ink);color:var(--white);}
-  .mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-  .mcard{border:1px solid var(--line);background:var(--white);padding:12px 8px 10px;text-align:center;transition:border-color .2s,background .2s;}
-  .mcard i{display:block;width:44px;height:28px;margin:0 auto 8px;border:1px solid rgba(0,0,0,.08);}
-  .mcard strong{display:block;font-size:14px;}
-  .mcard span{display:block;font-size:11.5px;color:var(--steel);}
-  .mcard.on,.tabs3 button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#F7F6F3;}
-  .est-note{font-size:13px;color:var(--steel);margin-top:10px;line-height:1.5;}
-  .tabs3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
-  .tabs3 button{min-height:40px;font-size:13px;}
-  .tabs3[hidden]{display:none;}
-  .fontdd{position:relative;}
-  .fontdd > button{width:100%;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--white);padding:8px 14px;text-align:left;}
-  .fontdd > button:hover{border-color:var(--ink);}
-  .fontdd .fn{font-size:14.5px;font-weight:600;white-space:nowrap;}
-  .fontdd .fs{font-size:19px;white-space:nowrap;overflow:hidden;margin-left:auto;}
-  .fontdd ul{position:absolute;z-index:5;left:0;right:0;top:calc(100% - 1px);list-style:none;background:var(--white);border:1px solid var(--ink);max-height:330px;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,.15);display:none;}
-  .fontdd.open ul{display:block;}
-  .fontdd li button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--line);background:var(--white);padding:10px 14px;text-align:left;}
-  .fontdd li button:hover,.fontdd li button.on{background:#F7F6F3;}
-  .fontdd li span{font-size:13.5px;font-weight:600;white-space:nowrap;}
-  .fontdd li span small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--orange-dk);}
-  .fontdd li em{font-style:normal;font-size:18px;white-space:nowrap;overflow:hidden;}
-  .paints{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:14px;}
-  .paints button{aspect-ratio:1;border:1px solid rgba(0,0,0,.18);border-radius:2px;padding:0;}
-  .paints button.on{outline:2px solid var(--ink);outline-offset:1px;}
-  .paint-name{font-size:13px;margin-top:8px;color:var(--steel);}
-  .paint-name b{color:var(--ink);}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .two label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;}
-  .qty{display:inline-flex;border:1px solid var(--line);}
-  .qty button{width:42px;height:42px;border:0;background:var(--white);font-size:18px;}
-  .qty button:hover{background:var(--paper);}
-  .qty input{width:52px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font-weight:600;font-size:15px;}
-  .est-buy{padding:22px;background:var(--paper);}
-  .eprice small{display:block;font-size:13px;font-weight:600;color:var(--steel);}
-  .eprice b{display:block;font-family:var(--mono);font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.15;}
-  .eprice b.q{font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:0;line-height:1.35;margin-top:2px;}
-  .eprice-note{font-size:12.5px;color:var(--steel);margin:6px 0 16px;}
-  .est-buy .alt{display:block;text-align:center;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--orange-dk);}
-  .est-buy .alt:hover{text-decoration:underline;}
-  .field{width:100%;height:50px;border:1px solid var(--line);border-radius:2px;padding:0 14px;font-size:16px;background:var(--white);transition:border-color .2s;}
-  .field:focus{outline:none;border-color:var(--ink);}
-  textarea.field{height:auto;min-height:110px;padding:12px 14px;resize:vertical;}
-  select.field{appearance:none;-webkit-appearance:none;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230F0F10' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px;}
-  .pay{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px;}
-  .pay span{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:4px 7px;border:1px solid var(--line);border-radius:2px;background:var(--white);color:var(--steel);}
-  .pay em{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--steel);margin-right:4px;}
-  .pay em svg.i{width:14px;height:14px;}
-
-  /* ---------- install ---------- */
-  .install{position:relative;overflow:hidden;}
-  .install .bgimg{position:absolute;inset:0;}
-  .install .bgimg img{width:100%;height:100%;object-fit:cover;object-position:30% 40%;}
-  .install .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,16,.94) 0%,rgba(15,15,16,.86) 45%,rgba(15,15,16,.55) 100%);}
-  .install .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:72px;align-items:center;}
-  .factors{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;margin-top:40px;}
-  .factor{display:flex;gap:14px;}
-  .factor .ic{width:46px;height:46px;flex:none;border:1px solid var(--line-dark);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--orange-lt);}
-  .factor strong{display:block;font-size:16px;font-weight:700;color:var(--white);}
-  .factor span{display:block;font-size:14.5px;color:#B0B4BA;line-height:1.5;margin-top:3px;}
-  .install .ways{display:flex;gap:28px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line-dark);flex-wrap:wrap;}
-  .install .ways div{font-size:14.5px;color:#C3C6CB;max-width:250px;}
-  .install .ways b{display:block;color:var(--white);font-size:15px;}
-  .form-card{background:var(--white);color:var(--ink);border-radius:2px;padding:34px 32px;box-shadow:0 40px 80px rgba(0,0,0,.4);border-top:4px solid var(--orange);}
-  .form-card h3,.on-dark .form-card h3{font-size:24px;text-transform:uppercase;font-stretch:112%;font-weight:800;color:var(--ink);}
-  .form-card > p{font-size:14.5px;color:var(--steel);margin-top:6px;}
-  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
-  .fgrid .full{grid-column:1/-1;}
-  .fl{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:6px;}
-  .drop{display:flex;align-items:center;gap:14px;border:1.5px dashed #C9C5BC;border-radius:2px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s;}
-  .drop:hover{border-color:var(--orange);background:#FFF8F5;}
-  .drop svg.i{width:26px;height:26px;color:var(--orange);}
-  .drop strong{display:block;font-size:14.5px;}
-  .drop span{display:block;font-size:13px;color:var(--steel);}
-  .drop input{position:absolute;width:1px;height:1px;opacity:0;}
-  .form-card .btn{margin-top:20px;}
-  .form-card .note{margin-top:12px;}
-  .sent{display:none;text-align:center;padding:30px 6px;}
-  .sent svg.i{width:54px;height:54px;color:var(--orange);margin:0 auto 14px;}
-  .sent h3{font-size:24px;}
-  .sent p{color:var(--steel);margin-top:8px;}
-  .form-card.done form{display:none;}
-  .form-card.done .sent{display:block;}
-
-  /* ---------- services ---------- */
-  .svc .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;}
-  .svc .photo{position:relative;}
-  .svc .photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;position:relative;z-index:1;}
-  .svc .photo::before{content:"";position:absolute;top:-18px;left:-18px;width:55%;height:62%;border:2px solid var(--orange);z-index:0;}
-  .svc .photo .stamp{position:absolute;z-index:2;right:-18px;bottom:-22px;background:var(--ink);color:var(--white);padding:20px 24px;border-radius:2px;}
-  .svc .photo .stamp b{display:block;font-size:44px;font-weight:800;font-stretch:115%;line-height:1;}
-  .svc .photo .stamp span{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#B9BCC1;}
-  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1px solid var(--line);border-left:1px solid var(--line);}
-  .svc-item{padding:28px 28px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;gap:18px;transition:background .25s;}
-  .svc-item:hover{background:var(--paper);}
-  .svc-item .ic{width:50px;height:50px;flex:none;border:1px solid var(--line);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--orange-dk);background:var(--white);}
-  .svc-item .ic svg.i{width:24px;height:24px;}
-  .svc-item h3{font-size:18px;}
-  .svc-item p{font-size:14.5px;color:var(--steel);margin-top:6px;line-height:1.5;}
-  .svc-item .n{font-family:var(--mono);font-size:11px;color:var(--mist);display:block;margin-bottom:6px;}
-
-  /* ---------- portfolio ---------- */
-  .pf-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:220px;gap:14px;}
-  .pf{position:relative;overflow:hidden;border-radius:2px;background:var(--graphite);}
-  .pf img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
-  .pf:hover img{transform:scale(1.05);}
-  .pf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,16,0) 45%,rgba(15,15,16,.88));}
-  .pf .cap{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;}
-  .pf .cap small{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-lt);}
-  .pf .cap small svg.i{width:13px;height:13px;}
-  .pf .cap strong{display:block;font-size:17px;font-weight:700;line-height:1.25;margin-top:4px;color:var(--white);}
-  .pf .cap a{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--white);white-space:nowrap;opacity:0;transform:translateY(6px);transition:all .3s var(--ease);border-bottom:1px solid var(--orange-lt);}
-  .pf:hover .cap a,.pf:focus-within .cap a{opacity:1;transform:none;}
-  .pf.a{grid-column:span 6;grid-row:span 2;}
-  .pf.b{grid-column:span 3;grid-row:span 2;}
-  .pf.c{grid-column:span 3;}
-  .pf.d{grid-column:span 4;grid-row:span 2;}
-  .pf.e{grid-column:span 6;}
-
-  /* ---------- stats ---------- */
-  .stats{background:var(--orange);color:var(--white);}
-  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);}
-  .stat{padding:44px 28px;border-left:1px solid rgba(255,255,255,.28);}
-  .stat:first-child{border-left:0;padding-left:0;}
-  .stat b{display:block;font-size:clamp(44px,5vw,64px);font-weight:800;font-stretch:115%;line-height:1;letter-spacing:-.02em;}
-  .stat span{display:block;font-size:15px;margin-top:10px;color:#FFE4D8;max-width:220px;line-height:1.45;}
-
-  /* ---------- reviews ---------- */
-  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
-  .rev{background:var(--white);border:1px solid var(--line);border-radius:2px;padding:32px 30px;display:flex;flex-direction:column;}
-  .stars{display:flex;gap:3px;color:var(--orange);}
-  .stars svg{width:17px;height:17px;fill:currentColor;}
-  .rev blockquote{font-size:16.5px;line-height:1.65;margin-top:18px;flex:1;color:#2A2B2E;}
-  .rev .who{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);}
-  .rev .who i{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:15px;}
-  .rev .who strong{display:block;font-size:15px;}
-  .rev .who span{font-family:var(--mono);font-size:11.5px;color:var(--steel);}
-
-  /* ---------- areas ---------- */
-  .areas .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:start;margin-top:52px;}
-  .cities{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .city{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px;border:1px solid var(--line);border-radius:2px;background:var(--white);transition:border-color .2s,background .2s;}
-  .city:hover{border-color:var(--ink);background:var(--paper);}
-  .city strong{display:block;font-size:15.5px;font-weight:700;}
-  .city span{display:block;font-size:12.5px;color:var(--steel);}
-  .city svg.i{width:16px;height:16px;color:var(--orange-dk);}
-  .map{position:relative;border-radius:2px;overflow:hidden;background:#1A1B1E;border:1px solid var(--ink);}
-  .map svg{display:block;width:100%;height:auto;}
-  .map .lbl{position:absolute;right:16px;top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;background:rgba(255,255,255,.08);color:#C9CCD0;border-radius:2px;}
-  .map .shop{position:absolute;right:16px;bottom:16px;left:16px;display:flex;gap:12px;align-items:center;background:var(--white);padding:14px 16px;border-radius:2px;border-left:3px solid var(--orange);}
-  .map .shop svg.i{width:22px;height:22px;color:var(--orange);}
-  .map .shop strong{display:block;font-size:14.5px;}
-  .map .shop span{display:block;font-size:13px;color:var(--steel);}
-  .map .shop a{margin-left:auto;}
-
-  /* ---------- faq ---------- */
-  .faq .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start;}
-  .faq details{border-bottom:1px solid var(--line);}
-  .faq details:first-child{border-top:1px solid var(--line);}
-  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:18px;font-weight:700;font-stretch:104%;}
-  .faq summary::-webkit-details-marker{display:none;}
-  .faq summary i{width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:50%;position:relative;transition:background .2s,border-color .2s;}
-  .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.6px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .25s var(--ease),background .2s;}
-  .faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);}
-  .faq details[open] summary i{background:var(--orange);border-color:var(--orange);}
-  .faq details[open] summary i::before,.faq details[open] summary i::after{background:var(--white);}
-  .faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0);}
-  .faq details p{padding:0 50px 24px 0;color:var(--steel);font-size:16px;}
-
-  /* ---------- cta band ---------- */
-  .cta-band{position:relative;overflow:hidden;}
-  .cta-band .bgimg{position:absolute;inset:0;}
-  .cta-band .bgimg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;}
-  .cta-band .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,16,.96) 0%,rgba(15,15,16,.88) 50%,rgba(15,15,16,.5) 100%);}
-  .cta-band .wrap{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;}
-  .cta-band h2{max-width:640px;}
-  .cta-band .ctas{display:flex;gap:14px;flex-wrap:wrap;}
-
-  /* ---------- contact ---------- */
-  .contact .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start;}
-  .info{display:grid;gap:22px;margin-top:36px;}
-  .info > div{display:flex;gap:16px;}
-  .info .ic{width:46px;height:46px;flex:none;border:1px solid var(--line);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--orange-dk);}
-  .info b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);font-weight:600;}
-  .info a,.info p{font-size:17px;font-weight:600;line-height:1.45;}
-  .info a:hover{color:var(--orange-dk);}
-  .contact .form-card{box-shadow:0 30px 60px -30px rgba(15,15,16,.35);border:1px solid var(--line);border-top:4px solid var(--orange);}
-
-  /* ---------- footer ---------- */
-  .footer{background:var(--ink);color:#B0B4BA;padding:80px 0 0;font-size:15px;}
-  .footer .cols{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:40px;padding-bottom:56px;}
-  .footer .brand img{height:84px;width:auto;}
-  .footer .brand p{margin-top:20px;max-width:300px;line-height:1.6;}
-  .footer h4{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--white);margin-bottom:18px;font-stretch:100%;}
-  .footer ul{list-style:none;display:grid;gap:10px;}
-  .footer a:hover{color:var(--orange-lt);}
-  .social{display:flex;gap:8px;margin-top:24px;}
-  .social a{width:40px;height:40px;border:1px solid var(--line-dark);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--white);transition:border-color .2s,background .2s;}
-  .social a:hover{border-color:var(--orange);background:var(--orange);color:var(--white);}
-  .footer .nap{display:grid;gap:4px;}
-  .footer .nap a{color:var(--white);font-weight:600;}
-  .footer .legal{border-top:1px solid var(--line-dark);padding:22px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px;}
-  .footer .legal nav{display:flex;gap:22px;}
-  .footer .pay span{background:transparent;border-color:var(--line-dark);color:#B0B4BA;}
-
-  /* ---------- cart drawer ---------- */
-  .scrim{position:fixed;inset:0;background:rgba(15,15,16,.5);z-index:90;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;}
-  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--white);z-index:91;transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;}
-  body.cart-open .scrim{opacity:1;visibility:visible;}
-  body.cart-open .drawer{transform:none;}
-  .drawer header{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line);}
-  .drawer header strong{font-size:20px;font-weight:800;font-stretch:110%;text-transform:uppercase;}
-  .drawer .items{flex:1;overflow:auto;padding:10px 26px;}
-  .drawer .empty{color:var(--steel);padding:40px 0;text-align:center;font-size:15px;}
-  .citem{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);}
-  .citem .thumb{width:72px;height:72px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;overflow:hidden;background:var(--bone);text-align:center;line-height:1.1;padding:4px;}
-  .citem .thumb span{font-stretch:70%;word-break:break-all;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.45)) drop-shadow(1px 2px 2px rgba(0,0,0,.25));}
-  .citem strong{display:block;font-size:15px;line-height:1.3;}
-  .citem span{display:block;font-size:13px;color:var(--steel);line-height:1.45;margin-top:2px;}
-  .citem b{font-family:var(--mono);font-weight:600;font-size:15px;}
-  .citem button{background:none;border:0;font-size:12.5px;color:var(--steel);text-decoration:underline;margin-top:6px;padding:0;}
-  .drawer footer{padding:22px 26px 26px;border-top:1px solid var(--line);background:var(--paper);}
-  .drawer .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;}
-  .drawer .row b{font-family:var(--mono);font-weight:600;}
-  .drawer .row.big{font-size:18px;font-weight:700;margin:10px 0 16px;}
-  .drawer .row.big b{font-size:22px;}
-  .drawer .addon{display:flex;gap:12px;align-items:center;background:var(--white);border:1px solid var(--line);padding:12px 14px;border-radius:2px;margin-bottom:14px;font-size:13.5px;line-height:1.4;}
-  .drawer .addon svg.i{width:24px;height:24px;color:var(--orange);}
-  .drawer .addon a{color:var(--orange-dk);font-weight:700;}
-
-  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--white);padding:14px 20px;border-radius:2px;font-size:14.5px;z-index:95;opacity:0;visibility:hidden;transition:all .3s var(--ease);display:flex;gap:10px;align-items:center;border-left:3px solid var(--orange);}
-  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
-  .toast svg.i{color:var(--orange-lt);}
-
-  /* reveal */
-  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
-  .js .reveal.in{opacity:1;transform:none;}
-  .js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
-
-  /* ---------- responsive ---------- */
-  @media (max-width:1240px){
-    .nav .phone{display:none;}
-    .nav .links > a,.nav .links > .has-mega > button{padding:0 10px;font-size:14.5px;}
-    .steps .wrap{grid-template-columns:repeat(4,1fr);}
-    .step-install{grid-column:1/-1;padding:0 0 24px;}
-    .step:nth-child(4){border-right:0;}
-  }
-  @media (max-width:1080px){
-    .topbar .perks span:nth-child(3){display:none;}
-    .nav .links,.nav .tools .btn{display:none;}
-    .burger{display:inline-flex;flex-direction:column;gap:5px;}
-    .burger span{display:block;width:20px;height:1.6px;background:var(--ink);}
-    .mpanel{display:block;position:fixed;inset:0;z-index:80;background:var(--white);transform:translateX(100%);transition:transform .35s var(--ease);overflow:auto;}
-    .nav.open .mpanel{transform:none;}
-    .mpanel .top{display:flex;justify-content:space-between;align-items:center;height:76px;padding:0 24px;border-bottom:1px solid var(--line);}
-    .mpanel .top img{height:46px;}
-    .mpanel nav{padding:12px 24px 32px;}
-    .mpanel details{border-bottom:1px solid var(--line);}
-    .mpanel summary{list-style:none;padding:18px 0;font-size:20px;font-weight:700;font-stretch:108%;display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
-    .mpanel summary::-webkit-details-marker{display:none;}
-    .mpanel details ul{list-style:none;padding:0 0 16px;display:grid;gap:10px;}
-    .mpanel details li a{font-size:16px;color:var(--steel);}
-    .mpanel > nav > a{display:block;padding:18px 0;font-size:20px;font-weight:700;font-stretch:108%;border-bottom:1px solid var(--line);}
-    .mpanel .btn{margin-top:24px;}
-    .mpanel .mphone{display:block;text-align:center;margin-top:16px;font-weight:700;font-size:18px;}
-    .hero{grid-template-columns:minmax(0,1fr);min-height:0;}
-    .hero .copy{padding:64px 24px 56px;}
-    .hero .media{height:min(70vw,520px);order:2;}
-    .hero .media::before{background:linear-gradient(180deg,var(--ink) 0%,rgba(15,15,16,0) 20%);}
-    .grid-shop{grid-template-columns:repeat(3,1fr);}
-    .est{grid-template-columns:minmax(0,1fr);}
-    .est-left{position:relative;top:0;}
-    .install .wrap{grid-template-columns:minmax(0,1fr);gap:48px;}
-    .svc .top{grid-template-columns:minmax(0,1fr);gap:56px;}
-    .svc-grid{grid-template-columns:1fr 1fr;}
-    .pf-grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:200px;}
-    .pf.a{grid-column:span 6;}
-    .pf.b,.pf.d{grid-column:span 3;}
-    .pf.c{grid-column:span 3;}
-    .stats .wrap{grid-template-columns:1fr 1fr;}
-    .stat:nth-child(3){border-left:0;padding-left:0;}
-    .stat{border-top:1px solid rgba(255,255,255,.28);}
-    .stat:nth-child(-n+2){border-top:0;}
-    .rev-grid{grid-template-columns:1fr;}
-    .areas .grid,.faq .grid,.contact .grid,.about .grid{grid-template-columns:minmax(0,1fr);gap:40px;}
-    .footer .cols{grid-template-columns:1fr 1fr 1fr;}
-    .footer .brand{grid-column:1/-1;}
-  }
-  @media (max-width:900px){
-    .steps .wrap{grid-template-columns:1fr 1fr;}
-    .step{border-right:0;margin-right:0;padding:22px 12px 18px 0;border-bottom:1px solid var(--line);}
-    .step-install{padding:18px 0;}
-    .pf.pf-wide-t{grid-column:span 6;grid-row:span 1;}
-  }
-  @media (max-width:720px){
-    body{font-size:16px;}
-    .wrap{width:calc(100% - 32px);}
-    .topbar .perks span:nth-child(1){display:none;}
-    .topbar .perks span:nth-child(2){display:inline-flex;}
-    .topbar a{white-space:nowrap;}
-    .clients .lbl{flex-basis:100%;}
-    .topbar .right .addr{display:none;}
-    .nav .bar{height:76px;}
-    .nav .logo img{height:46px;}
-    .nav .tools .search{display:none;}
-    .hero .copy{padding:48px 16px 44px;}
-    .hero h1{font-size:clamp(34px,9.6vw,46px);}
-    .hero .sub{font-size:17px;}
-    .hero .ctas .btn{width:100%;}
-    .hero .tag{left:16px;right:16px;bottom:16px;}
-    .steps .wrap{grid-template-columns:1fr 1fr;}
-    .step{border-right:0;margin-right:0;padding:22px 12px 18px 0;border-bottom:1px solid var(--line);}
-    .step-install{padding:18px 0;}
-    .head-row{margin-bottom:32px;}
-    .grid-shop{grid-template-columns:1fr 1fr;gap:12px;}
-    .pcard .bd{padding:14px 12px 14px;}
-    .pcard h3{font-size:15.5px;}
-    .pcard .spec{font-size:13px;}
-    .pcard .go{display:none;}
-    .price b{font-size:15px;}
-    .pcard.custom{grid-column:1/-1;}
-    .estep{padding:18px 16px;}
-    .est-buy{padding:20px 16px;}
-    .est-stage{aspect-ratio:4/3;}
-    .est-cap{display:none;}
-    .est-specs{grid-template-columns:1fr 1fr;}
-    .paints{grid-template-columns:repeat(8,1fr);}
-    .fontdd .fs{display:none;}
-    .factors{grid-template-columns:1fr;}
-    .form-card{padding:28px 20px;}
-    .fgrid{grid-template-columns:1fr;}
-    .svc-grid{grid-template-columns:1fr;}
-    .svc-item{padding:22px 18px;}
-    .svc .photo::before{top:-12px;left:-12px;}
-    .svc .photo .stamp{right:-6px;bottom:-18px;padding:14px 18px;}
-    .svc .photo .stamp b{font-size:34px;}
-    .pf-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:10px;}
-    .pf.a,.pf.e{grid-column:span 2;}
-    .pf.b,.pf.c,.pf.d{grid-column:span 1;grid-row:span 1;}
-    .pf .cap{left:12px;right:12px;bottom:12px;}
-    .pf .cap strong{font-size:14px;}
-    .pf .cap a{display:none;}
-    .stat{padding:30px 16px;}
-    .stat:nth-child(odd){padding-left:0;}
-    .cities,.about .types{grid-template-columns:1fr;}
-    .clients li{font-size:15px;}
-    .clients ul{justify-content:flex-start;gap:10px 22px;}
-    .map .lbl{position:static;display:block;text-align:center;border-radius:0;padding:8px;}
-    .map .shop{position:static;border-radius:0;}
-    .faq details p{padding-right:0;}
-    .cta-band .ctas .btn{width:100%;}
-    .footer .cols{grid-template-columns:1fr 1fr;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none !important;scroll-behavior:auto !important;}
-    .js .reveal{opacity:1;transform:none;}
-    .btn::before,.btn::after{display:none;}
-  }
-  /* touch screens: a tap leaves :hover stuck on, so skip the lift, glow and shine there */
-  @media (hover:none){
-    .btn:hover{transform:none;box-shadow:none;}
-    .btn::before,.btn::after{display:none;}
-  }
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
@@ -907,67 +309,25 @@
   <div class="wrap bar">
     <a href="#" class="logo" aria-label="Los Angeles Sign Company home"><img src="img/logo-black.png" alt="Los Angeles Sign Company" width="85" height="58"></a>
     <nav class="links" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#work">Portfolio</a>
       <div class="has-mega">
-        <button type="button" aria-haspopup="true">Shop Standard Signs <svg class="i"><use href="#i-down"/></svg></button>
-        <div class="mega">
-          <div class="wrap">
-            <div>
-              <h4>Sign Letters</h4>
-              <ul>
-                <li><a href="#build" data-preset="metal-ss">Stainless Steel Letters</a></li>
-                <li><a href="#build" data-preset="metal-alu">Brushed Aluminum Letters</a></li>
-                <li><a href="#build" data-preset="metal-brass">Brass &amp; Bronze Letters</a></li>
-                <li><a href="#build" data-preset="metal-alu">Painted Metal Letters</a></li>
-                <li><a href="#build" data-preset="acrylic">Acrylic &amp; Plastic Letters</a></li>
-                <li><a href="#shop">Address Numbers</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4>Lighted Signs</h4>
-              <ul>
-                <li><a href="#contact">Halo-Lit Letters</a></li>
-                <li><a href="#shop">Front-Lit Channel Letters</a></li>
-                <li><a href="#shop">LED Neon Signs</a></li>
-                <li><a href="#shop">Backlit Logo Signs</a></li>
-                <li><a href="#shop">Lightbox Signs</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4>Interior</h4>
-              <ul>
-                <li><a href="#shop">Lobby Logo Signs</a></li>
-                <li><a href="#shop">ADA &amp; Tactile Signs</a></li>
-                <li><a href="#shop">Custom Metal Plaques</a></li>
-                <li><a href="#shop">Wall Decals &amp; Murals</a></li>
-                <li><a href="#shop">Event Signage</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4>Exterior</h4>
-              <ul>
-                <li><a href="#shop">Storefront Signs</a></li>
-                <li><a href="#shop">Monument Signs</a></li>
-                <li><a href="#shop">Window &amp; Glass Graphics</a></li>
-                <li><a href="#shop">Architectural Signs</a></li>
-                <li><a href="#shop">Scoreboards</a></li>
-              </ul>
-            </div>
-            <a href="#build" class="feat">
-              <img src="img/halo-wall.jpg" alt="Halo-lit dimensional letters on a wood slat wall" loading="lazy">
-              <div><span>Build &amp; price online</span><strong>Design your sign letters</strong></div>
-            </a>
-          </div>
-        </div>
+        <button type="button" aria-haspopup="true">Services <svg class="i"><use href="#i-down"/></svg></button>
+        <div class="mega"><div class="wrap"><div><h4>Plan &amp; permit</h4><ul><li><a href="https://losangelesigncompany.com/site-survey/">Site Survey</a></li><li><a href="https://losangelesigncompany.com/sign-design/">Sign Design</a></li><li><a href="https://losangelesigncompany.com/sign-engineering/">Sign Engineering</a></li><li><a href="https://losangelesigncompany.com/sign-permitting/">Sign Permitting</a></li></ul></div><div><h4>Build &amp; install</h4><ul><li><a href="https://losangelesigncompany.com/sign-manufacturing/">Sign Manufacturing</a></li><li><a href="https://losangelesigncompany.com/sign-installation/">Sign Installation</a></li><li><a href="https://losangelesigncompany.com/high-rise-signage-los-angeles/">High-Rise Signage</a></li></ul></div><div><h4>Maintain &amp; restore</h4><ul><li><a href="https://losangelesigncompany.com/sign-service-maintenance/">Service &amp; Maintenance</a></li><li><a href="https://losangelesigncompany.com/business-sign-light-repair/">Sign Light Repair</a></li><li><a href="https://losangelesigncompany.com/historical-sign-restoration/">Historical Restoration</a></li><li><a href="https://losangelesigncompany.com/sign-removal/">Sign Removal</a></li></ul></div><div><h4>Commercial</h4><ul><li><a href="#commercial">National partnerships</a></li><li><a href="#commercial">Multi-location rebranding</a></li><li><a href="#commercial">LED retrofits</a></li><li><a href="#commercial">Pylon &amp; monument restoration</a></li></ul></div><a href="#install" class="feat"><img src="img/install-dtla.jpg" alt="Installer working on a high-rise sign in downtown Los Angeles" loading="lazy"><div><span>Commercial installation</span><strong>Request an installation quote</strong></div></a></div></div>
       </div>
-      <a href="#install">Installation</a>
+      <div class="has-mega">
+        <button type="button" aria-haspopup="true">Products <svg class="i"><use href="#i-down"/></svg></button>
+        <div class="mega"><div class="wrap"><div><h4>Lighted signs</h4><ul><li><a href="https://losangelesigncompany.com/channel-letters-3d-sign-letters/">Channel Letters</a></li><li><a href="https://losangelesigncompany.com/backlit-signs-letters/">Backlit Signs &amp; Letters</a></li><li><a href="https://losangelesigncompany.com/neon-signs/">Neon Signs</a></li><li><a href="https://losangelesigncompany.com/led-signs/">LED Signs</a></li><li><a href="https://losangelesigncompany.com/digital-signage-los-angeles/">Digital Signage</a></li></ul></div><div><h4>Exterior</h4><ul><li><a href="https://losangelesigncompany.com/store-front-signage/">Storefront Signage</a></li><li><a href="https://losangelesigncompany.com/monument-signs/">Monument Signs</a></li><li><a href="https://losangelesigncompany.com/pylon-signs/">Pylon Signs</a></li><li><a href="https://losangelesigncompany.com/blade-projecting-signs/">Blade &amp; Projecting Signs</a></li><li><a href="https://losangelesigncompany.com/architectural-signs/">Architectural Signs</a></li><li><a href="https://losangelesigncompany.com/scoreboards/">Scoreboards</a></li></ul></div><div><h4>Interior</h4><ul><li><a href="https://losangelesigncompany.com/interior-and-office-signage/">Interior &amp; Office Signs</a></li><li><a href="https://losangelesigncompany.com/ada-tactile-signage/">ADA &amp; Tactile Signage</a></li><li><a href="https://losangelesigncompany.com/custom-metal-plaques/">Custom Metal Plaques</a></li><li><a href="https://losangelesigncompany.com/wall-decals-murals/">Wall Decals &amp; Murals</a></li><li><a href="https://losangelesigncompany.com/event-signage/">Event Signage</a></li></ul></div><div><h4>Materials &amp; more</h4><ul><li><a href="https://losangelesigncompany.com/metal-signs/">Metal Signs</a></li><li><a href="https://losangelesigncompany.com/plastic-signs/">Plastic Signs</a></li><li><a href="https://losangelesigncompany.com/window-decals-vinyl-letters/">Window Decals &amp; Vinyl</a></li><li><a href="https://losangelesigncompany.com/vinyl-banners/">Vinyl Banners</a></li><li><a href="https://losangelesigncompany.com/sustainable-signage/">Sustainable Signage</a></li><li><a href="https://losangelesigncompany.com/custom-sign-projects/">Custom Projects</a></li></ul></div><a href="custom-sign-letters.html" class="feat"><img src="img/halo-wall.jpg" alt="Halo-lit dimensional letters on a wood slat wall" loading="lazy"><div><span>Shop online</span><strong>Design your sign letters</strong></div></a></div></div>
+      </div>
+      <div class="has-mega">
+        <button type="button" aria-haspopup="true">Service Areas <svg class="i"><use href="#i-down"/></svg></button>
+        <div class="mega"><div class="wrap"><div><h4>Westside</h4><ul><li><a href="https://losangelesigncompany.com/sign-company-santa-monica/">Santa Monica</a></li><li><a href="https://losangelesigncompany.com/sign-company-venice/">Venice</a></li><li><a href="https://losangelesigncompany.com/sign-company-culver-city/">Culver City</a></li><li><a href="https://losangelesigncompany.com/sign-company-beverly-hills/">Beverly Hills</a></li><li><a href="https://losangelesigncompany.com/sign-company-west-hollywood/">West Hollywood</a></li></ul></div><div><h4>Central &amp; Downtown</h4><ul><li><a href="https://losangelesigncompany.com/sign-company-hollywood/">Hollywood</a></li><li><a href="https://losangelesigncompany.com/sign-company-downtown-los-angeles/">Downtown LA</a></li></ul></div><div><h4>Valley &amp; Foothills</h4><ul><li><a href="https://losangelesigncompany.com/sign-company-glendale/">Glendale</a></li><li><a href="https://losangelesigncompany.com/sign-company-burbank/">Burbank</a></li><li><a href="https://losangelesigncompany.com/sign-company-pasadena/">Pasadena</a></li><li><a href="https://losangelesigncompany.com/sign-company-studio-city/">Studio City</a></li><li><a href="https://losangelesigncompany.com/sign-company-sherman-oaks/">Sherman Oaks</a></li></ul></div><div><h4>Southern California</h4><ul><li><a href="#areas">Orange County</a></li><li><a href="#areas">Ventura County</a></li><li><a href="#areas">Riverside County</a></li><li><a href="#areas">San Bernardino County</a></li></ul></div><a href="#areas" class="feat"><img src="img/cm-pylon.jpg" alt="Plaza pylon sign refurbishment with a boom lift" loading="lazy"><div><span>12 cities + 4 counties</span><strong>Where we work</strong></div></a></div></div>
+      </div>
+      <a href="#work">Portfolio</a>
+      <a href="custom-sign-letters.html">Shop Online</a>
       <a href="https://losangelesigncompany.com/about-la-signage-company/">About</a>
-      <a href="#contact">Contact</a>
     </nav>
     <div class="tools">
       <div class="phone"><small>Talk to the shop</small><a href="tel:+18008988618">1-800-898-8618</a></div>
-      <button class="icon-btn search" type="button" aria-label="Search products"><svg class="i"><use href="#i-search"/></svg></button>
+      <button class="icon-btn search" type="button" aria-label="Search the site"><svg class="i"><use href="#i-search"/></svg></button>
       <button class="icon-btn cart-btn" type="button" aria-label="Open cart"><svg class="i"><use href="#i-cart"/></svg><span class="count" id="cart-count">0</span></button>
       <a href="#contact" class="btn">Get a Quote</a>
       <button class="icon-btn burger" type="button" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -979,22 +339,20 @@
       <button class="icon-btn close" type="button" aria-label="Close menu"><svg class="i"><use href="#i-close"/></svg></button>
     </div>
     <nav aria-label="Mobile">
-      <a href="#services">Services</a>
-      <a href="#work">Portfolio</a>
       <details>
-        <summary>Shop Standard Signs <svg class="i"><use href="#i-down"/></svg></summary>
-        <ul>
-          <li><a href="#build">Sign Letters (build &amp; price)</a></li>
-          <li><a href="#shop">Lighted &amp; Halo-Lit Signs</a></li>
-          <li><a href="#shop">LED Neon Signs</a></li>
-          <li><a href="#shop">Lobby Logo Signs</a></li>
-          <li><a href="#shop">Metal Plaques</a></li>
-          <li><a href="#shop">ADA &amp; Tactile Signs</a></li>
-          <li><a href="#shop">Window &amp; Wall Graphics</a></li>
-          <li><a href="#shop">Monument Signs</a></li>
-        </ul>
+        <summary>Services <svg class="i"><use href="#i-down"/></svg></summary>
+        <ul><li><a href="https://losangelesigncompany.com/site-survey/">Site Survey</a></li><li><a href="https://losangelesigncompany.com/sign-design/">Sign Design</a></li><li><a href="https://losangelesigncompany.com/sign-engineering/">Sign Engineering</a></li><li><a href="https://losangelesigncompany.com/sign-permitting/">Sign Permitting</a></li><li><a href="https://losangelesigncompany.com/sign-manufacturing/">Sign Manufacturing</a></li><li><a href="https://losangelesigncompany.com/sign-installation/">Sign Installation</a></li><li><a href="https://losangelesigncompany.com/high-rise-signage-los-angeles/">High-Rise Signage</a></li><li><a href="https://losangelesigncompany.com/sign-service-maintenance/">Service &amp; Maintenance</a></li><li><a href="https://losangelesigncompany.com/business-sign-light-repair/">Sign Light Repair</a></li><li><a href="https://losangelesigncompany.com/historical-sign-restoration/">Historical Restoration</a></li><li><a href="https://losangelesigncompany.com/sign-removal/">Sign Removal</a></li></ul>
       </details>
-      <a href="#install">Installation</a>
+      <details>
+        <summary>Products <svg class="i"><use href="#i-down"/></svg></summary>
+        <ul><li><a href="https://losangelesigncompany.com/channel-letters-3d-sign-letters/">Channel Letters</a></li><li><a href="https://losangelesigncompany.com/backlit-signs-letters/">Backlit Signs &amp; Letters</a></li><li><a href="https://losangelesigncompany.com/neon-signs/">Neon Signs</a></li><li><a href="https://losangelesigncompany.com/led-signs/">LED Signs</a></li><li><a href="https://losangelesigncompany.com/digital-signage-los-angeles/">Digital Signage</a></li><li><a href="https://losangelesigncompany.com/store-front-signage/">Storefront Signage</a></li><li><a href="https://losangelesigncompany.com/monument-signs/">Monument Signs</a></li><li><a href="https://losangelesigncompany.com/pylon-signs/">Pylon Signs</a></li><li><a href="https://losangelesigncompany.com/blade-projecting-signs/">Blade &amp; Projecting Signs</a></li><li><a href="https://losangelesigncompany.com/architectural-signs/">Architectural Signs</a></li><li><a href="https://losangelesigncompany.com/scoreboards/">Scoreboards</a></li><li><a href="https://losangelesigncompany.com/interior-and-office-signage/">Interior &amp; Office Signs</a></li><li><a href="https://losangelesigncompany.com/ada-tactile-signage/">ADA &amp; Tactile Signage</a></li><li><a href="https://losangelesigncompany.com/custom-metal-plaques/">Custom Metal Plaques</a></li><li><a href="https://losangelesigncompany.com/wall-decals-murals/">Wall Decals &amp; Murals</a></li><li><a href="https://losangelesigncompany.com/event-signage/">Event Signage</a></li><li><a href="https://losangelesigncompany.com/metal-signs/">Metal Signs</a></li><li><a href="https://losangelesigncompany.com/plastic-signs/">Plastic Signs</a></li><li><a href="https://losangelesigncompany.com/window-decals-vinyl-letters/">Window Decals &amp; Vinyl</a></li><li><a href="https://losangelesigncompany.com/vinyl-banners/">Vinyl Banners</a></li><li><a href="https://losangelesigncompany.com/sustainable-signage/">Sustainable Signage</a></li><li><a href="https://losangelesigncompany.com/custom-sign-projects/">Custom Projects</a></li></ul>
+      </details>
+      <details>
+        <summary>Service Areas <svg class="i"><use href="#i-down"/></svg></summary>
+        <ul><li><a href="https://losangelesigncompany.com/sign-company-santa-monica/">Santa Monica</a></li><li><a href="https://losangelesigncompany.com/sign-company-venice/">Venice</a></li><li><a href="https://losangelesigncompany.com/sign-company-culver-city/">Culver City</a></li><li><a href="https://losangelesigncompany.com/sign-company-beverly-hills/">Beverly Hills</a></li><li><a href="https://losangelesigncompany.com/sign-company-west-hollywood/">West Hollywood</a></li><li><a href="https://losangelesigncompany.com/sign-company-hollywood/">Hollywood</a></li><li><a href="https://losangelesigncompany.com/sign-company-downtown-los-angeles/">Downtown LA</a></li><li><a href="https://losangelesigncompany.com/sign-company-glendale/">Glendale</a></li><li><a href="https://losangelesigncompany.com/sign-company-burbank/">Burbank</a></li><li><a href="https://losangelesigncompany.com/sign-company-pasadena/">Pasadena</a></li><li><a href="https://losangelesigncompany.com/sign-company-studio-city/">Studio City</a></li><li><a href="https://losangelesigncompany.com/sign-company-sherman-oaks/">Sherman Oaks</a></li><li><a href="#areas">Southern California</a></li></ul>
+      </details>
+      <a href="#work">Portfolio</a>
+      <a href="custom-sign-letters.html">Shop Online</a>
       <a href="https://losangelesigncompany.com/about-la-signage-company/">About</a>
       <a href="#contact">Contact</a>
       <a href="#contact" class="btn block">Get a Quote</a>
@@ -1013,7 +371,7 @@
     <p class="sub">From site survey and permits to fabrication, installation and maintenance, we manage the whole sign project for storefronts, lobbies, offices and buildings.</p>
     <div class="ctas">
       <a href="#contact" class="btn">Get a Quote <svg class="i arr"><use href="#i-arrow"/></svg></a>
-      <a href="#shop" class="btn line-light">Shop Standard Signs</a>
+      <a href="custom-sign-letters.html" class="btn line-light">Shop Online</a>
     </div>
     <div class="pick">
       <p>What are you planning?</p>
@@ -1048,6 +406,35 @@
       <li>Bank of America</li><li>Delta</li><li>Guess</li><li>Aritzia</li><li>Ross</li>
     </ul>
     <p class="note">Placeholder names. The logo files from Los Angeles Sign Company replace them.</p>
+  </div>
+</section>
+
+<!-- ============ COMMERCIAL PROJECTS ============ -->
+<section class="section" id="commercial">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Commercial sign contractor</span>
+        <h2>Built for large-scale <span>commercial projects.</span></h2>
+        <p class="sub">Most of our work is for companies: national brands, property owners and other sign companies. We fabricate, permit, install and maintain signage for projects of every size.</p>
+      </div>
+      <a href="#contact" class="btn">Discuss a project <svg class="i arr"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="cm-grid">
+      <a href="https://losangelesigncompany.com/sign-installation/" class="cm big"><div class="ph"><img src="img/install-popmart.jpg" alt="Installer mounting an illuminated storefront sign for a national retailer" loading="lazy"></div><div class="bd"><span class="k">Partnerships</span><h3>National sign company partnerships</h3><p>Local subcontracting and installation for national sign companies, from site survey and permits to the finished install.</p><span class="link">Installation services <svg class="i"><use href="#i-arrow"/></svg></span></div></a>
+      <a href="https://losangelesigncompany.com/commercial-signage-los-angeles/" class="cm big"><div class="ph"><img src="img/cm-rebrand.jpg" alt="Crew installing a T-Mobile authorized retailer sign from a lift" loading="lazy"></div><div class="bd"><span class="k">Rebranding</span><h3>Multi-location corporate rebranding</h3><p>Coordinated sign changes across many locations: surveys, permits, removal of old signage and installation of the new brand.</p><span class="link">Commercial signage <svg class="i"><use href="#i-arrow"/></svg></span></div></a>
+      <a href="https://losangelesigncompany.com/high-rise-signage-los-angeles/" class="cm"><div class="ph"><img src="img/install-dtla.jpg" alt="Installer working on a high-rise building sign in downtown Los Angeles" loading="lazy"></div><div class="bd"><span class="k">Installation</span><h3>High-rise &amp; commercial installation</h3><p>Building-top, facade and storefront signs, with the lifts, engineering and permits large sites need.</p><span class="link">High-rise signage <svg class="i"><use href="#i-arrow"/></svg></span></div></a>
+      <a href="https://losangelesigncompany.com/business-sign-light-repair/" class="cm"><div class="ph"><img src="img/cm-led.jpg" alt="Crew servicing an illuminated storefront sign at dusk" loading="lazy"></div><div class="bd"><span class="k">Service</span><h3>LED retrofits, electrical repairs &amp; refurbishment</h3><p>Upgrading older signs to LED, repairing lighting and wiring, and refurbishing faces, cabinets and finishes.</p><span class="link">Sign light repair <svg class="i"><use href="#i-arrow"/></svg></span></div></a>
+      <a href="https://losangelesigncompany.com/pylon-signs/" class="cm"><div class="ph"><img src="img/cm-pylon.jpg" alt="Boom lift working on a multi-tenant plaza pylon sign" loading="lazy"></div><div class="bd"><span class="k">Restoration</span><h3>Pylon &amp; monument sign restoration</h3><p>Restoring and refurbishing pylon and monument signs for plazas, campuses and commercial properties.</p><span class="link">Pylon signs <svg class="i"><use href="#i-arrow"/></svg></span></div></a>
+    </div>
+    <div class="creds" aria-label="Credentials">
+      <div class="cred"><svg class="i"><use href="#i-check"/></svg><b>20+ years</b><span>in the signage industry</span></div>
+      <div class="cred"><svg class="i"><use href="#i-stamp"/></svg><b>Licensed sign contractor</b><span>License number</span><em>To be added</em></div>
+      <div class="cred"><svg class="i"><use href="#i-lock"/></svg><b>Insured for commercial work</b><span>Coverage details</span><em>To be added</em></div>
+      <div class="cred"><svg class="i"><use href="#i-factory"/></svg><b>Fabrication shop</b><span>Capabilities and equipment</span><em>To be added</em></div>
+      <div class="cred"><svg class="i"><use href="#i-lift"/></svg><b>Installation equipment</b><span>Lifts and crews for high-rise work</span><em>To be added</em></div>
+    </div>
+    <p class="note" style="margin-top:12px">"To be added" items are placeholders for the details Los Angeles Sign Company will provide.</p>
   </div>
 </section>
 
@@ -1088,10 +475,16 @@
   <div class="wrap">
     <div class="head-row">
       <div>
-        <span class="eyebrow">Our work</span>
-        <h2>Signs we've built <span>across Los Angeles.</span></h2>
+        <span class="eyebrow">Featured projects</span>
+        <h2>National brands. <span>Local projects.</span></h2>
       </div>
       <a href="https://losangelesigncompany.com/custom-sign-portfolio/" class="btn line-light">View full portfolio <svg class="i arr"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="cases">
+      <article class="case"><div class="ph img"><img src="img/cs-imax.jpg" alt="Boom lift at an IMAX building sign" loading="lazy"></div><div class="bd"><small>Case study</small><strong>IMAX</strong><p>Large dimensional letters on a building facade, worked from a boom lift. Project details to be added.</p></div></article>
+      <article class="case"><div class="ph img"><img src="img/cs-bofa.jpg" alt="Installer mounting Bank of America letters on a branch facade" loading="lazy" style="object-position:50% 30%"></div><div class="bd"><small>Case study</small><strong>Bank of America</strong><p>Dimensional letters installed on a branch facade. Project details to be added.</p></div></article>
+      <article class="case"><div class="ph">Photos and before-and-after images<br>from Los Angeles Sign Company</div><div class="bd"><small>Case study</small><strong>Citibank</strong><p>Project description to be added.</p></div></article>
+      <article class="case"><div class="ph">Photos and before-and-after images<br>from Los Angeles Sign Company</div><div class="bd"><small>Case study</small><strong>Jack in the Box</strong><p>Project description to be added.</p></div></article>
     </div>
     <div class="pf-grid">
       <figure class="pf a"><img src="img/hero-bh.jpg" alt="Halo-lit storefront sign for White Glove Estates in Beverly Hills at night" loading="lazy" style="object-position:50% 60%"><figcaption class="cap"><div><small><svg class="i"><use href="#i-pin"/></svg>Beverly Hills</small><strong>Halo-lit storefront, White Glove Estates</strong></div><a href="#contact">Get a quote</a></figcaption></figure>
@@ -1101,8 +494,6 @@
       <figure class="pf d"><img src="img/pf-glendale.jpg" alt="Dimensional lobby logo letters for Dear Media in Glendale" loading="lazy"><figcaption class="cap"><div><small><svg class="i"><use href="#i-pin"/></svg>Glendale</small><strong>Lobby logo, dimensional letters</strong></div><a href="#contact">Get a quote</a></figcaption></figure>
       <figure class="pf d"><img src="img/pf-pasadena.jpg" alt="Dimensional lobby letters in a Pasadena orthodontic office" loading="lazy"><figcaption class="cap"><div><small><svg class="i"><use href="#i-pin"/></svg>Pasadena</small><strong>Medical office lobby letters</strong></div><a href="#contact">Get a quote</a></figcaption></figure>
       <figure class="pf d pf-wide-t"><img src="img/pf-bel-air.jpg" alt="Bel-Air entrance gate sign" loading="lazy"><figcaption class="cap"><div><small><svg class="i"><use href="#i-pin"/></svg>Bel-Air</small><strong>Entrance gate sign</strong></div></figcaption></figure>
-      <figure class="pf e"><img src="img/pf-burbank.jpg" alt="Channel letter storefront sign in Burbank at night" loading="lazy" style="object-position:50% 40%"><figcaption class="cap"><div><small><svg class="i"><use href="#i-pin"/></svg>Burbank</small><strong>Front-lit channel letters</strong></div><a href="#contact">Get a quote</a></figcaption></figure>
-      <figure class="pf e"><img src="img/pf-storefront.jpg" alt="Illuminated storefront sign for The Oppenheim Group at dusk" loading="lazy" style="object-position:50% 45%"><figcaption class="cap"><div><small><svg class="i"><use href="#i-pin"/></svg>Los Angeles</small><strong>Illuminated storefront sign</strong></div><a href="#contact">Get a quote</a></figcaption></figure>
     </div>
   </div>
 </section>
@@ -1117,253 +508,57 @@
   </div>
 </section>
 
-<!-- ============ ABOUT / WRITTEN CONTENT ============ -->
-<section class="section about">
+<!-- ============ ABOUT + PRODUCTS ============ -->
+<section class="section ap" id="products">
   <div class="wrap grid">
     <div class="copy">
       <span class="eyebrow">About Los Angeles Sign Company</span>
-      <h2>A Los Angeles sign company <span>for business projects.</span></h2>
+      <h2>Every kind of sign, <span>one local team.</span></h2>
       <p>Los Angeles Sign Company has worked in the signage industry for more than 20 years. Most of our work is project work for businesses: storefront signs, lobby and office signs, monument and pylon signs, channel letters and full sign packages for buildings across Los Angeles.</p>
       <p>One local team handles every step. We survey the site, design the sign around your brand and the building, prepare the engineering and permit drawings, and work with the city on approvals. Then we fabricate the sign, install it, and keep it in good shape with service and maintenance.</p>
       <p>We also restore historical signs, remove old signage when you move or rebrand, and offer standard items such as sign letters, plaques and ADA signs that you can order online. Our shop is at 8929 National Blvd in Los Angeles, and we serve businesses from Santa Monica to Pasadena.</p>
       <a href="#contact" class="btn" style="margin-top:30px">Get a Quote <svg class="i arr"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="types">
-      <h3>Sign types we build</h3>
-      <a href="https://losangelesigncompany.com/store-front-signage/" class="city"><div><strong>Storefront Signs</strong><span>Retail and restaurant fronts</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://losangelesigncompany.com/channel-letters-3d-sign-letters/" class="city"><div><strong>Channel Letters</strong><span>Front-lit, halo-lit and 3D letters</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://losangelesigncompany.com/interior-and-office-signage/" class="city"><div><strong>Interior &amp; Office Signs</strong><span>Lobby, logo and wayfinding</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://losangelesigncompany.com/monument-signs/" class="city"><div><strong>Monument Signs</strong><span>Entrances and campuses</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://losangelesigncompany.com/pylon-signs/" class="city"><div><strong>Pylon Signs</strong><span>Plazas and roadside</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://losangelesigncompany.com/high-rise-signage-los-angeles/" class="city"><div><strong>High-Rise Signage</strong><span>Building tops and facades</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://losangelesigncompany.com/blade-projecting-signs/" class="city"><div><strong>Blade &amp; Projecting Signs</strong><span>Street-facing visibility</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://losangelesigncompany.com/digital-signage-los-angeles/" class="city"><div><strong>Digital Signage</strong><span>LED and display signs</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://losangelesigncompany.com/ada-tactile-signage/" class="city"><div><strong>ADA &amp; Tactile Signs</strong><span>Compliant room and restroom signs</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
-      <a href="https://losangelesigncompany.com/neon-signs/" class="city"><div><strong>Neon Signs</strong><span>Glass and LED neon</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
+    <div>
+      <div class="prod-grid">
+        <a href="https://losangelesigncompany.com/metal-signs/" class="prod"><div class="ph"><img src="img/cat-metal.jpg" alt="Metal Signs" loading="lazy"></div><span>Metal Signs<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/channel-letters-3d-sign-letters/" class="prod"><div class="ph"><img src="img/cat-channel.jpg" alt="Channel Letters" loading="lazy"></div><span>Channel Letters<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/backlit-signs-letters/" class="prod"><div class="ph"><img src="img/cat-halo.jpg" alt="Backlit Signs and Letters" loading="lazy"></div><span>Backlit Signs &amp; Letters<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/neon-signs/" class="prod"><div class="ph"><img src="img/cat-neon.jpg" alt="Neon Signs" loading="lazy"></div><span>Neon Signs<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/store-front-signage/" class="prod"><div class="ph"><img src="img/pf-burbank.jpg" alt="Storefront Signage" loading="lazy"></div><span>Storefront Signage<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/monument-signs/" class="prod"><div class="ph"><img src="img/cat-monument.jpg" alt="Monument Signs" loading="lazy"></div><span>Monument Signs<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/architectural-signs/" class="prod"><div class="ph"><img src="img/cat-address.jpg" alt="Architectural Signs" loading="lazy"></div><span>Architectural Signs<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/custom-metal-plaques/" class="prod"><div class="ph"><img src="img/cat-plaque.jpg" alt="Custom Metal Plaques" loading="lazy"></div><span>Custom Metal Plaques<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/ada-tactile-signage/" class="prod"><div class="ph"><img src="img/cat-ada.jpg" alt="ADA and Tactile Signage" loading="lazy"></div><span>ADA &amp; Tactile Signage<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/window-decals-vinyl-letters/" class="prod"><div class="ph"><img src="img/cat-window.jpg" alt="Window Graphics" loading="lazy"></div><span>Window Graphics<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/interior-and-office-signage/" class="prod"><div class="ph"><img src="img/cat-lobby.jpg" alt="Interior and Office" loading="lazy"></div><span>Interior &amp; Office<svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a href="https://losangelesigncompany.com/pylon-signs/" class="prod"><div class="ph"><img src="img/cm-pylon.jpg" alt="Pylon Signs" loading="lazy"></div><span>Pylon Signs<svg class="i"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <div class="prod-more"><a href="https://losangelesigncompany.com/plastic-signs/">Plastic Signs</a><a href="https://losangelesigncompany.com/scoreboards/">Scoreboards</a><a href="https://losangelesigncompany.com/event-signage/">Event Signage</a><a href="https://losangelesigncompany.com/wall-decals-murals/">Wall Decals &amp; Murals</a><a href="https://losangelesigncompany.com/blade-projecting-signs/">Blade &amp; Projecting Signs</a><a href="https://losangelesigncompany.com/led-signs/">LED Signs</a><a href="https://losangelesigncompany.com/digital-signage-los-angeles/">Digital Signage</a><a href="https://losangelesigncompany.com/high-rise-signage-los-angeles/">High-Rise Signage</a><a href="https://losangelesigncompany.com/commercial-signage-los-angeles/">Commercial Signage</a><a href="https://losangelesigncompany.com/vinyl-banners/">Vinyl Banners</a><a href="https://losangelesigncompany.com/sustainable-signage/">Sustainable Signage</a><a href="https://losangelesigncompany.com/custom-sign-projects/">Custom Projects</a><a href="https://losangelesigncompany.com/custom-sign-products/" class="all">All products →</a></div>
     </div>
   </div>
 </section>
 
-<!-- ============ HOW ORDERING WORKS ============ -->
-<section class="steps" aria-label="How online ordering works">
-  <div class="wrap">
-    <div class="step"><span class="n">01</span><div><strong>Select your sign</strong><span>Letters, lighted signs, plaques, ADA and more.</span></div></div>
-    <div class="step"><span class="n">02</span><div><strong>Customize it</strong><span>Material, size, finish, lighting and mounting.</span></div></div>
-    <div class="step"><span class="n">03</span><div><strong>See price &amp; pay online</strong><span>Your total updates live. Secure checkout.</span></div></div>
-    <div class="step"><span class="n">04</span><div><strong>Approve your proof</strong><span>Typically emailed within 2–3 business days, before we make anything.</span></div></div>
-    <div class="step-install">
-      <a href="#install"><svg class="i"><use href="#i-lift"/></svg><div><strong>Need it installed?</strong><span>Site access and conditions set the cost. Get an installation quote.</span></div></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SHOP ============ -->
-<section class="section paper" id="shop">
-  <div class="wrap">
-    <div class="head-row">
-      <div>
-        <span class="eyebrow">Standard signs</span>
-        <h2>Need a standard sign? <span>Order it online.</span></h2>
-        <p class="sub">For standard items like sign letters, you can configure your sign online and approve a proof before we make it. Everything else starts with a quote from our team.</p>
-      </div>
-      <div class="filters" role="tablist" aria-label="Filter products">
-        <button class="filter on" type="button" data-f="all">All</button>
-        <button class="filter" type="button" data-f="letters">Sign Letters</button>
-        <button class="filter" type="button" data-f="lighted">Lighted</button>
-        <button class="filter" type="button" data-f="interior">Interior</button>
-        <button class="filter" type="button" data-f="exterior">Exterior</button>
-      </div>
-    </div>
-
-    <div class="grid-shop">
-      <a href="#build" class="pcard" data-cat="letters exterior interior" data-preset="metal-alu">
-        <div class="ph"><img src="img/cat-metal.jpg" alt="Brushed aluminum flat cut letters" loading="lazy"><span class="badge hot">Order online</span></div>
-        <div class="bd"><h3>Flat Cut Sign Letters</h3><p class="spec">Metal, acrylic or PVC · 1"–48" tall · dozens of finishes</p>
-          <div class="foot"><span class="price"><b>Customize online</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#contact" class="pcard" data-cat="lighted letters exterior">
-        <div class="ph"><img src="img/cat-halo.jpg" alt="Halo-lit backlit letters glowing on a wall" loading="lazy"><span class="badge dark">Lighted</span></div>
-        <div class="bd"><h3>Halo-Lit Letters</h3><p class="spec">Reverse channel letters · warm or cool white LED</p>
-          <div class="foot"><span class="price"><b>Get a quote</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#build" class="pcard" data-cat="letters interior" data-preset="metal-brass">
-        <div class="ph"><img src="img/cat-brass.jpg" alt="Polished brass script letters on marble" loading="lazy"><span class="badge hot">Order online</span></div>
-        <div class="bd"><h3>Brass &amp; Bronze Letters</h3><p class="spec">Brushed, polished, oxidized or patina · flat cut</p>
-          <div class="foot"><span class="price"><b>Customize online</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#contact" class="pcard" data-cat="lighted exterior">
-        <div class="ph"><img src="img/cat-channel.jpg" alt="Front-lit channel letter storefront sign at night" loading="lazy"><span class="badge dark">Lighted</span></div>
-        <div class="bd"><h3>Front-Lit Channel Letters</h3><p class="spec">Storefront letters on raceway or flush · UL-listed LED</p>
-          <div class="foot"><span class="price"><b>Get a quote</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#contact" class="pcard" data-cat="lighted interior">
-        <div class="ph"><img src="img/cat-neon.jpg" alt="White LED neon sign on a brick wall" loading="lazy"><span class="badge">Custom text</span></div>
-        <div class="bd"><h3>LED Neon Signs</h3><p class="spec">Your logo or words in flexible LED neon · 20+ colors</p>
-          <div class="foot"><span class="price"><b>Get a quote</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#contact" class="pcard" data-cat="interior lighted">
-        <div class="ph"><img src="img/cat-lobby.jpg" alt="Illuminated lobby logo sign in a Burbank conference room" loading="lazy"></div>
-        <div class="bd"><h3>Lobby Logo Signs</h3><p class="spec">Dimensional, backlit or on acrylic panels · upload your logo</p>
-          <div class="foot"><span class="price"><b>Get a quote</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#contact" class="pcard" data-cat="interior exterior">
-        <div class="ph"><img src="img/cat-plaque.jpg" alt="Black and bronze custom metal plaque" loading="lazy"></div>
-        <div class="bd"><h3>Custom Metal Plaques</h3><p class="spec">Cast bronze, brass or aluminum · dedication &amp; address</p>
-          <div class="foot"><span class="price"><b>Get a quote</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#contact" class="pcard" data-cat="interior">
-        <div class="ph"><img src="img/cat-ada.jpg" alt="Brushed metal ADA restroom sign with tactile lettering" loading="lazy"><span class="badge">ADA compliant</span></div>
-        <div class="bd"><h3>ADA &amp; Tactile Signs</h3><p class="spec">Raised text &amp; Grade 2 Braille · room, restroom, exit</p>
-          <div class="foot"><span class="price"><b>Get a quote</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#contact" class="pcard" data-cat="exterior interior">
-        <div class="ph"><img src="img/cat-window.jpg" alt="Frosted vinyl window graphic with cut-out logo" loading="lazy"></div>
-        <div class="bd"><h3>Window &amp; Glass Graphics</h3><p class="spec">Frosted, cut vinyl or full-color · hours &amp; storefront</p>
-          <div class="foot"><span class="price"><b>Get a quote</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#contact" class="pcard" data-cat="exterior letters">
-        <div class="ph"><img src="img/cat-address.jpg" alt="Large dimensional building address numbers" loading="lazy"></div>
-        <div class="bd"><h3>Building Address Numbers</h3><p class="spec">Dimensional metal or acrylic · up to 36" tall</p>
-          <div class="foot"><span class="price"><b>Get a quote</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#install" class="pcard" data-cat="exterior">
-        <div class="ph"><img src="img/cat-monument.jpg" alt="Monument sign with dimensional lettering in front of a church" loading="lazy"><span class="badge">Quote + install</span></div>
-        <div class="bd"><h3>Monument Signs</h3><p class="spec">Designed, engineered, permitted &amp; installed on site</p>
-          <div class="foot"><span class="price"><b>Get a quote</b></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></div></div>
-      </a>
-      <a href="#contact" class="pcard custom" data-cat="letters lighted interior exterior">
-        <div>
-          <svg class="i big"><use href="#i-idea"/></svg>
-          <h3>Have a custom project?</h3>
-          <p>Scoreboards, architectural packages, restorations, event signage. Send us your idea and a photo of the space.</p>
-        </div>
-        <span class="link">Start a custom quote <svg class="i"><use href="#i-arrow"/></svg></span>
-      </a>
-    </div>
-    <p class="note shop-note">No prices are shown until Los Angeles Sign Company approves them.</p>
-  </div>
-</section>
-
-<!-- ============ BUILD & PRICE (flat cut sign letter estimator) ============ -->
-<section class="section build" id="build">
-  <div class="wrap">
-    <div class="head-row" style="margin-bottom:0">
-      <div>
-        <span class="eyebrow">Build &amp; price · Flat cut sign letters</span>
-        <h2>Design your sign letters. <span>See the price as you go.</span></h2>
-      </div>
-      <p class="sub" style="max-width:440px;margin-top:0">Precision cut from solid metal, acrylic or PVC. Build your letters step by step. Nothing is made until you approve your proof.</p>
-    </div>
-
-    <div class="est">
-      <div class="est-left">
-        <div class="est-stage" id="stage" data-view="front">
-          <div class="dim-w"><span id="ruler-h">≈25"</span></div>
-          <div class="dim-h"><span id="ruler-v">8"</span></div>
-          <div class="pv-wrap" id="pv"></div>
-          <div class="est-cap" id="est-cap"></div>
-          <div class="views" role="group" aria-label="Preview view">
-            <button type="button" class="on" data-view="front">Front</button>
-            <button type="button" data-view="3d">3D view</button>
-          </div>
-        </div>
-        <p class="est-disc">Preview is approximate. Overall length can vary by about 15%, and the preview font is the closest screen match. Your proof shows the exact result.</p>
-        <div class="est-specs">
-          <div><b>Materials</b><span>Aluminum, stainless, brass, bronze, copper, acrylic, PVC</span></div>
-          <div><b>Letter heights</b><span>Priced online up to 30" metal, 48" acrylic &amp; PVC. Larger sizes by custom quote.</span></div>
-          <div><b>Proof</b><span>Typically emailed within 2–3 business days</span></div>
-          <div><b>Production</b><span>Typical production time is 7–14 business days, depending on material, size, finish, quantity and availability.</span></div>
-        </div>
-      </div>
-
-      <div class="est-panel">
-        <div class="estep">
-          <div class="estep-h"><span class="sbadge">STEP 1</span><strong>Your text</strong></div>
-          <input class="field" id="line1" type="text" maxlength="40" value="YOUR BRAND" placeholder="Type your text, for example YOUR BUSINESS" autocomplete="off" aria-label="Line 1">
-          <div id="extra-lines"></div>
-          <button type="button" class="addline" id="addline">+ Add a new line of text</button>
-          <p class="upnote" id="upnote" hidden>Selected font is UPPERCASE ONLY</p>
-        </div>
-
-        <div class="estep">
-          <div class="estep-h"><span class="sbadge">STEP 2</span><strong>Where will the letters go?</strong></div>
-          <div class="tog2" id="o-usage">
-            <button type="button" data-v="interior" class="on">Interior</button>
-            <button type="button" data-v="exterior">Exterior</button>
-          </div>
-        </div>
-
-        <div class="estep">
-          <div class="estep-h"><span class="sbadge">STEP 3</span><strong>Material</strong></div>
-          <div class="mcards" id="o-mat">
-            <button type="button" class="mcard on" data-v="metal"><i style="background:linear-gradient(180deg,#F1F2F3,#AEB3B9 55%,#D9DCDF)"></i><strong>Metal</strong><span>Alu · Steel · Brass</span></button>
-            <button type="button" class="mcard" data-v="acrylic"><i style="background:linear-gradient(135deg,#F4FAFD,#D6E6EE 55%,#EEF6FA)"></i><strong>Acrylic</strong><span>Clear · White · Black</span></button>
-            <button type="button" class="mcard" data-v="pvc"><i style="background:#2E3036"></i><strong>PVC</strong><span>Interior only</span></button>
-          </div>
-          <p class="est-note" id="mat-note"></p>
-          <div class="tabs3" id="o-metal">
-            <button type="button" data-v="metal-alu" class="on">Aluminum</button>
-            <button type="button" data-v="metal-ss">Stainless Steel</button>
-            <button type="button" data-v="metal-brass">Brass/Bronze</button>
-          </div>
-        </div>
-
-        <div class="estep">
-          <div class="estep-h"><span class="sbadge">STEP 4</span><strong>Font</strong><a href="https://losangelesigncompany.com/wp-content/uploads/lasc-app/" target="_blank" rel="noopener">View All Fonts</a></div>
-          <div class="fontdd" id="fontdd">
-            <button type="button" aria-haspopup="listbox"><span class="fn" id="font-name">Helvetica Bold</span><span class="fs" id="font-sample">ABCDEFG abc 123</span><svg class="i" style="width:14px;height:14px"><use href="#i-down"/></svg></button>
-            <ul role="listbox" id="font-list"></ul>
-          </div>
-        </div>
-
-        <div class="estep">
-          <div class="estep-h"><span class="sbadge">STEP 5</span><strong>Finish</strong></div>
-          <select class="field" id="o-fin" aria-label="Finish"></select>
-          <p class="est-note" id="finish-note"></p>
-          <div id="paint-wrap">
-            <div class="paints" id="paints"></div>
-            <p class="paint-name" id="paint-name"></p>
-          </div>
-        </div>
-
-        <div class="estep">
-          <div class="estep-h"><span class="sbadge">STEP 6</span><strong>Size</strong></div>
-          <div class="two">
-            <div><label for="o-h">Letter height</label><select class="field" id="o-h"></select></div>
-            <div><label for="o-t">Thickness</label><select class="field" id="o-t"></select></div>
-          </div>
-          <p class="est-note" id="size-note"></p>
-        </div>
-
-        <div class="estep">
-          <div class="estep-h"><span class="sbadge">STEP 7</span><strong>Mounting</strong></div>
-          <select class="field" id="o-mount" aria-label="Mounting"></select>
-          <p class="est-note" id="mount-note"></p>
-        </div>
-
-        <div class="estep">
-          <div class="estep-h"><span class="sbadge">STEP 8</span><strong>Professional installation quote?</strong></div>
-          <p class="est-note" style="margin:-4px 0 12px">Local installation is never included in the price. We quote it separately after reviewing your site conditions.</p>
-          <div class="tog2" id="o-install">
-            <button type="button" data-v="yes">Yes</button>
-            <button type="button" data-v="no" class="on">No</button>
-          </div>
-        </div>
-
-        <div class="estep">
-          <div class="estep-h"><span class="sbadge">STEP 9</span><strong>How many sets?</strong></div>
-          <div class="qty"><button type="button" id="qty-dn" aria-label="Fewer sets">−</button><input id="qty" type="text" inputmode="numeric" value="1" aria-label="Sets"><button type="button" id="qty-up" aria-label="More sets">+</button></div>
-        </div>
-
-        <div class="est-buy">
-          <div class="eprice"><div><small>Estimated price</small><b id="total">$0</b></div></div>
-          <p class="eprice-note" id="price-note">Plus shipping and applicable tax · Confirmed before production</p>
-          <button class="btn block" type="button" id="add-cart"><svg class="i"><use href="#i-cart"/></svg><span>Add to cart</span></button>
-          <div class="pay"><em><svg class="i"><use href="#i-lock"/></svg>Secure checkout</em><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>APPLE PAY</span></div>
-          <a class="alt" href="#contact">Need neon, illuminated letters or a plaque? Get a custom quote →</a>
-          <p class="note" style="margin-top:12px;text-align:center">Estimate shown for review only. Online prices go live after Los Angeles Sign Company approves them.</p>
-        </div>
-      </div>
+<!-- ============ SHOP ONLINE ============ -->
+<section class="section paper shop2" id="shop">
+  <div class="wrap grid">
+    <a href="custom-sign-letters.html" class="stage-s" aria-label="Open the sign letter builder">
+      <div class="dim-w"><span>≈47"</span></div>
+      <div class="dim-h"><span>8"</span></div>
+      <span class="t">YOUR BRAND</span>
+      <span class="tag">Aluminum · 1/2 inch thick · Brushed · Stud and Spacer mounting</span>
+    </a>
+    <div>
+      <span class="eyebrow">Shop online</span>
+      <h2>Design your sign letters <span>online.</span></h2>
+      <p class="sub">Flat cut letters in metal, acrylic or PVC. Pick your font, finish and size, and see a live preview before you order.</p>
+      <div class="mats"><span><i style="background:linear-gradient(180deg,#F1F2F3,#AEB3B9)"></i>Aluminum</span><span><i style="background:linear-gradient(180deg,#E9EBED,#9EA4AB)"></i>Stainless</span><span><i style="background:linear-gradient(180deg,#F1D88E,#B8892F)"></i>Brass &amp; bronze</span><span><i style="background:linear-gradient(135deg,#F4FAFD,#D6E6EE)"></i>Acrylic</span><span><i style="background:#2E3036"></i>PVC</span></div>
+      <ol class="mini-steps">
+        <li><b>01</b><div><strong>Type your text</strong><span>Up to 3 lines, in 88 sign fonts.</span></div></li>
+        <li><b>02</b><div><strong>Choose material, finish and size</strong><span>See the letters change as you go.</span></div></li>
+        <li><b>03</b><div><strong>Approve your proof</strong><span>Nothing is made until you approve it.</span></div></li>
+      </ol>
+      <a href="custom-sign-letters.html" class="btn">Start Designing <svg class="i arr"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -1453,7 +648,8 @@
   <div class="wrap">
     <span class="eyebrow">Service areas</span>
     <h2>Sign installation <span>across Los Angeles.</span></h2>
-    <p class="sub">Our crews work across Los Angeles, from the Westside to the Valley and the San Gabriel Valley, from our shop near Culver City.</p>
+    <p class="sub">Our crews work across Los Angeles, from the Westside to the Valley and the San Gabriel Valley. For commercial installation projects, we cover all of Southern California.</p>
+    <div class="counties"><b>Also serving</b><span>Orange County</span><span>Ventura County</span><span>Riverside County</span><span>San Bernardino County</span></div>
     <div class="grid">
       <div class="cities">
         <a href="https://losangelesigncompany.com/sign-company-santa-monica/" class="city"><div><strong>Santa Monica</strong><span>Sign company in Santa Monica</span></div><svg class="i"><use href="#i-arrow"/></svg></a>
@@ -1528,11 +724,10 @@
     </div>
     <div>
       <details open><summary>Can you manage the whole sign project?<i></i></summary><p>Yes. Most of our work is project work for businesses. We can survey the site, design the sign, prepare engineering and permit drawings, fabricate it, install it, and service it afterwards, so you work with one team from start to finish.</p></details>
-      <details><summary>How does online pricing work?<i></i></summary><p>Your price updates as you choose material, finish, size and mounting. Shipping and tax are calculated at checkout. After checkout, our designers email you a proof link, typically within 2–3 business days, and nothing is made until you approve it. Typical production time is 7–14 business days, depending on material, size, finish, quantity and availability.</p></details>
+      <details><summary>Do you work with national sign companies?<i></i></summary><p>Yes. We partner with national sign companies as their local team for subcontracted fabrication support, permitting and installation in Southern California.</p></details>
+      <details><summary>Do you work outside Los Angeles?<i></i></summary><p>Yes. Besides our 12 Los Angeles service areas, we take on commercial installation projects across Orange, Ventura, Riverside and San Bernardino counties.</p></details>
       <details><summary>Is installation included in the price?<i></i></summary><p>Installation is quoted separately because access, wall type, height, permits and electrical work vary from site to site. Request an installation quote with a few photos of the wall, or book an on-site survey for larger and lighted signs.</p></details>
-      <details><summary>Can I upload my own logo?<i></i></summary><p>Yes. Upload your logo at checkout or with a quote request. Vector files (AI, EPS, PDF or SVG) work best, and our design team can help prepare other file types.</p></details>
       <details><summary>Do you handle sign permits in Los Angeles?<i></i></summary><p>Yes. Sign permitting is one of our in-house services. We prepare drawings and work with the city when your sign needs approval.</p></details>
-      <details><summary>Can I pick up my order instead of shipping?<i></i></summary><p>Yes. Choose pickup at our shop on National Blvd, local delivery, or professional installation at checkout.</p></details>
       <details><summary>What if I need something you don't list?<i></i></summary><p>Most of our work is custom. Scoreboards, architectural sign packages, restorations and event signage are all quoted by our project team. Start a custom quote and we'll follow up.</p></details>
     </div>
   </div>
@@ -1548,7 +743,7 @@
     </div>
     <div class="ctas">
       <a href="#contact" class="btn">Get a Quote <svg class="i arr"><use href="#i-arrow"/></svg></a>
-      <a href="#shop" class="btn line-light">Shop Standard Signs</a>
+      <a href="custom-sign-letters.html" class="btn line-light">Shop Online</a>
     </div>
   </div>
 </section>
@@ -1612,8 +807,8 @@
         <ul><li><a href="https://losangelesigncompany.com/site-survey/">Site Survey</a></li><li><a href="https://losangelesigncompany.com/sign-design/">Sign Design</a></li><li><a href="https://losangelesigncompany.com/sign-permitting/">Sign Permitting</a></li><li><a href="https://losangelesigncompany.com/sign-manufacturing/">Manufacturing</a></li><li><a href="https://losangelesigncompany.com/sign-installation/">Installation</a></li><li><a href="https://losangelesigncompany.com/historical-sign-restoration/">Restoration</a></li><li><a href="https://losangelesigncompany.com/sign-service-maintenance/">Maintenance</a></li></ul>
       </div>
       <div>
-        <h4>Signs</h4>
-        <ul><li><a href="https://losangelesigncompany.com/store-front-signage/">Storefront Signs</a></li><li><a href="https://losangelesigncompany.com/channel-letters-3d-sign-letters/">Channel Letters</a></li><li><a href="https://losangelesigncompany.com/interior-and-office-signage/">Interior &amp; Office</a></li><li><a href="https://losangelesigncompany.com/monument-signs/">Monument Signs</a></li><li><a href="https://losangelesigncompany.com/neon-signs/">Neon Signs</a></li><li><a href="https://losangelesigncompany.com/custom-metal-plaques/">Metal Plaques</a></li><li><a href="#build">Sign Letters Online</a></li></ul>
+        <h4>Products</h4>
+        <ul><li><a href="https://losangelesigncompany.com/store-front-signage/">Storefront Signs</a></li><li><a href="https://losangelesigncompany.com/channel-letters-3d-sign-letters/">Channel Letters</a></li><li><a href="https://losangelesigncompany.com/interior-and-office-signage/">Interior &amp; Office</a></li><li><a href="https://losangelesigncompany.com/monument-signs/">Monument Signs</a></li><li><a href="https://losangelesigncompany.com/neon-signs/">Neon Signs</a></li><li><a href="https://losangelesigncompany.com/custom-metal-plaques/">Metal Plaques</a></li><li><a href="custom-sign-letters.html">Shop Online</a></li></ul>
       </div>
       <div>
         <h4>Company</h4>
@@ -1652,268 +847,6 @@
 </aside>
 <div class="toast" id="toast" role="status"><svg class="i"><use href="#i-check"/></svg><span id="toast-t"></span></div>
 
-<script>
-  (function(){
-    var $=function(s,c){return (c||document).querySelector(s);};
-    var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
-    var money=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
-
-    // nav
-    var nav=$('.nav');
-    var openM=function(){nav.classList.add('open');document.body.style.overflow='hidden';};
-    var closeM=function(){nav.classList.remove('open');document.body.style.overflow='';};
-    $('.burger').addEventListener('click',openM);
-    $('.mpanel .close').addEventListener('click',closeM);
-    $$('.mpanel a').forEach(function(a){a.addEventListener('click',closeM);});
-    window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>8);},{passive:true});
-    // close mega menu after a pick
-    $$('.mega a').forEach(function(a){a.addEventListener('click',function(){document.activeElement.blur();});});
-
-    var toast=function(t){var el=$('#toast');$('#toast-t').textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('show');},2600);};
-
-    // shop filters
-    var setFilter=function(f){
-      $$('.filter').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
-      $$('.pcard').forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat.split(' ').indexOf(f)>-1);});
-    };
-    $$('.filter').forEach(function(b){b.addEventListener('click',function(){setFilter(b.dataset.f);});});
-    $$('.chip[data-f]').forEach(function(c){c.addEventListener('click',function(){setFilter(c.dataset.f);});});
-
-    // ---------- build & price: flat cut letters ----------
-    // Pricing ported from LA Sign Co's flat cut letter estimator (losangelesigncompany.com/wp-content/uploads/lasc-app/):
-    // Gemini 2026 list price per upper-case letter, less dealer discount, times LASC markup.
-    var D={"tables":{"ALU_LIST":{"1/8":{"1":20,"2":21,"3":27,"4":36,"5":42,"6":51,"7":62,"8":65,"9":69,"10":75,"11":83,"12":87,"13":95,"14":104,"15":115,"16":121,"17":133,"18":137,"19":152,"20":172,"21":188,"22":205,"23":223,"24":273,"25":292,"26":318,"27":342,"28":368,"29":395,"30":422},"1/4":{"1":20,"2":21,"3":27,"4":36,"5":42,"6":51,"7":62,"8":65,"9":69,"10":75,"11":83,"12":87,"13":95,"14":104,"15":115,"16":121,"17":133,"18":137,"19":152,"20":172,"21":188,"22":205,"23":223,"24":273,"25":292,"26":318,"27":342,"28":368,"29":395,"30":422},"3/8":{"2":35,"3":41,"4":54,"5":63,"6":68,"7":85,"8":90,"9":100,"10":107,"11":115,"12":125,"13":134,"14":148,"15":166,"16":184,"17":199,"18":217,"19":235,"20":253,"21":271,"22":291,"23":312,"24":327,"25":348,"26":369,"27":395,"28":419,"29":442,"30":469},"1/2":{"2":47,"3":56,"4":65,"5":74,"6":83,"7":92,"8":97,"9":109,"10":115,"11":131,"12":145,"13":164,"14":183,"15":200,"16":220,"17":249,"18":274,"19":297,"20":327,"21":356,"22":385,"23":412,"24":439,"25":467,"26":497,"27":528,"28":561,"29":591,"30":626},"3/4":{"2":53,"3":62,"4":69,"5":80,"6":95,"7":116,"8":133,"9":151,"10":172,"11":195,"12":223,"13":252,"14":280,"15":312,"16":350,"17":394,"18":436,"19":479,"20":523,"21":571,"22":618,"23":665,"24":715,"25":749,"26":792,"27":831,"28":873,"29":918,"30":965},"1":{"2":62,"3":68,"4":78,"5":92,"6":106,"7":128,"8":152,"9":183,"10":217,"11":253,"12":289,"13":330,"14":373,"15":413,"16":464,"17":517,"18":571,"19":638,"20":712,"21":786,"22":862,"23":942,"24":1027,"25":1094,"26":1165,"27":1238,"28":1311,"29":1383,"30":1467}},"SS_LIST":{"1/4":{"2":39,"3":45,"4":56,"5":66,"6":77,"7":93,"8":107,"9":120,"10":132,"11":150,"12":168,"13":185,"14":203,"15":222,"16":254,"17":285,"18":320,"19":351,"20":389,"21":425,"22":464,"23":504,"24":546,"25":572,"26":596,"27":623,"28":645,"29":672,"30":698},"3/8":{"2":54,"3":59,"4":77,"5":89,"6":104,"7":122,"8":134,"9":152,"10":171,"11":191,"12":215,"13":234,"14":258,"15":284,"16":314,"17":341,"18":369,"19":401,"20":432,"21":465,"22":500,"23":534,"24":570,"25":615,"26":654,"27":696,"28":735,"29":776,"30":815},"1/2":{"2":75,"3":84,"4":108,"5":123,"6":143,"7":165,"8":192,"9":218,"10":243,"11":273,"12":300,"13":335,"14":368,"15":405,"16":444,"17":495,"18":543,"19":582,"20":630,"21":677,"22":729,"23":779,"24":831,"25":893,"26":953,"27":1013,"28":1068,"29":1127,"30":1189}},"BRASS_LIST":{"1/4":{"1":35,"2":46,"3":52,"4":62,"5":79,"6":92,"7":111,"8":130,"9":151,"10":171,"11":197,"12":224,"13":254,"14":286,"15":321,"16":357,"17":395,"18":435,"19":475,"20":530,"21":579,"22":632,"23":687,"24":743,"25":793,"26":847,"27":903,"28":959,"29":1016,"30":1078},"3/8":{"2":60,"3":69,"4":82,"5":104,"6":127,"7":150,"8":180,"9":213,"10":248,"11":281,"12":317,"13":357,"14":401,"15":450,"16":502,"17":557,"18":614,"19":675,"20":752,"21":818,"22":886,"23":957,"24":1024,"25":1084,"26":1149,"27":1216,"28":1280,"29":1347,"30":1424},"1/2":{"2":64,"3":70,"4":107,"5":131,"6":156,"7":181,"8":220,"9":265,"10":317,"11":374,"12":437,"13":504,"14":573,"15":650,"16":733,"17":824,"18":917,"19":1012,"20":1160,"21":1274,"22":1387,"23":1504,"24":1626,"25":1742,"26":1870,"27":1997,"28":2126,"29":2256,"30":2407}},"ACR_LIST":{"1/8":{"1":7,"2":8,"3":9,"4":10,"5":11,"6":12,"7":14,"8":16,"9":19,"10":23,"11":25,"12":29,"13":32,"14":36,"15":40,"16":43,"17":47,"18":51,"19":55,"20":61,"21":67,"22":73,"23":79,"24":85,"25":92,"26":98,"27":104,"28":110,"29":116,"30":123},"1/4":{"1":9,"2":10,"3":11,"4":13,"5":14,"6":16,"7":19,"8":23,"9":27,"10":32,"11":36,"12":40,"13":45,"14":51,"15":57,"16":62,"17":68,"18":74,"19":80,"20":86,"21":93,"22":106,"23":114,"24":122,"25":130,"26":139,"27":148,"28":156,"29":163,"30":171,"31":180,"32":190,"33":201,"34":212,"35":223,"36":234,"37":246,"38":258,"39":271,"40":282,"42":307,"44":335,"46":363,"48":393},"3/8":{"1":11,"2":15,"3":19,"4":20,"5":22,"6":26,"7":28,"8":33,"9":37,"10":42,"11":46,"12":52,"13":59,"14":67,"15":74,"16":82,"17":87,"18":96,"19":103,"20":115,"21":126,"22":135,"23":148,"24":161,"25":172,"26":185,"27":196,"28":211,"29":223,"30":238,"31":253,"32":269,"33":284,"34":301,"35":316,"36":334,"37":351,"38":369,"39":386,"40":404,"42":441,"44":478,"46":515,"48":554},"1/2":{"2":19,"3":21,"4":25,"5":27,"6":31,"7":34,"8":40,"9":46,"10":51,"11":57,"12":65,"13":76,"14":84,"15":87,"16":97,"17":105,"18":114,"19":127,"20":139,"21":150,"22":163,"23":178,"24":192,"25":207,"26":220,"27":237,"28":253,"29":268,"30":287,"31":304,"32":324,"33":344,"34":361,"35":382,"36":400,"37":423,"38":444,"39":465,"40":488,"42":531,"44":577,"46":620,"48":668},"3/4":{"2":22,"3":25,"4":28,"5":30,"6":35,"7":39,"8":47,"9":53,"10":59,"11":68,"12":77,"13":88,"14":97,"15":103,"16":112,"17":122,"18":134,"19":146,"20":162,"21":176,"22":190,"23":207,"24":223,"25":240,"26":258,"27":276,"28":294,"29":314,"30":334,"31":353,"32":373,"33":391,"34":412,"35":431,"36":451,"37":475,"38":500,"39":525,"40":549,"42":597,"44":647,"46":698,"48":751},"1":{"2":29,"3":32,"4":38,"5":41,"6":48,"7":56,"8":67,"9":74,"10":85,"11":93,"12":107,"13":122,"14":136,"15":143,"16":157,"17":170,"18":187,"19":205,"20":225,"21":244,"22":269,"23":291,"24":314,"25":337,"26":362,"27":386,"28":413,"29":439,"30":468,"31":493,"32":522,"33":549,"34":578,"35":603,"36":632,"37":668,"38":700,"39":733,"40":768,"42":837,"44":908,"46":979,"48":1052},"1-1/2":{"2":50,"3":57,"4":68,"5":73,"6":86,"7":100,"8":116,"9":133,"10":151,"11":169,"12":193,"13":219,"14":244,"15":258,"16":282,"17":309,"18":339,"19":370,"20":406,"21":442,"22":481,"23":524,"24":564,"25":607,"26":652,"27":695,"28":744,"29":791,"30":840,"31":887,"32":938,"33":999,"34":1038,"35":1083,"36":1136,"37":1186,"38":1260,"39":1321,"40":1383,"42":1505,"44":1634,"46":1762,"48":1892}},"PVC_LIST":{"1/4":{"2":7,"3":8,"4":9,"5":10,"6":11,"7":13,"8":16,"9":18,"10":22,"11":24,"12":27,"13":31,"14":35,"15":39,"16":42,"17":46,"18":50,"19":54,"20":58,"21":63,"22":72,"23":78,"24":83,"25":88,"26":95,"27":101,"28":106,"29":111,"30":116,"31":122,"32":129,"33":137,"34":144,"35":152,"36":159,"37":167,"38":175,"39":184,"40":192,"42":209,"44":228,"46":247,"48":267},"3/8":{"2":10,"3":13,"4":14,"5":15,"6":18,"7":19,"8":22,"9":25,"10":29,"11":31,"12":35,"13":40,"14":46,"15":50,"16":56,"17":59,"18":65,"19":70,"20":78,"21":86,"22":92,"23":101,"24":109,"25":117,"26":126,"27":133,"28":143,"29":152,"30":162,"31":172,"32":183,"33":193,"34":205,"35":215,"36":227,"37":239,"38":251,"39":262,"40":275,"42":300,"44":325,"46":350,"48":377},"1/2":{"2":12,"3":14,"4":16,"5":18,"6":20,"7":22,"8":26,"9":30,"10":33,"11":37,"12":43,"13":50,"14":55,"15":57,"16":64,"17":69,"18":75,"19":83,"20":91,"21":98,"22":107,"23":117,"24":126,"25":136,"26":144,"27":155,"28":166,"29":176,"30":188,"31":199,"32":213,"33":226,"34":237,"35":251,"36":262,"37":277,"38":291,"39":305,"40":320,"42":348,"44":379,"46":407,"48":438},"3/4":{"3":18,"4":21,"5":22,"6":26,"7":29,"8":34,"9":39,"10":43,"11":49,"12":56,"13":64,"14":70,"15":75,"16":81,"17":88,"18":97,"19":106,"20":117,"21":127,"22":137,"23":150,"24":161,"25":173,"26":186,"27":199,"28":212,"29":227,"30":241,"31":255,"32":269,"33":282,"34":297,"35":311,"36":325,"37":342,"38":360,"39":378,"40":396,"42":430,"44":466,"46":503,"48":541},"1":{"3":24,"4":28,"5":30,"6":35,"7":41,"8":49,"9":54,"10":62,"11":67,"12":78,"13":88,"14":98,"15":103,"16":114,"17":123,"18":135,"19":148,"20":162,"21":176,"22":194,"23":210,"24":227,"25":243,"26":261,"27":278,"28":298,"29":317,"30":337,"31":355,"32":376,"33":396,"34":417,"35":435,"36":456,"37":481,"38":504,"39":528,"40":553,"42":603,"44":654,"46":705,"48":758},"1-1/2":{"3":42,"4":49,"5":53,"6":62,"7":72,"8":84,"9":96,"10":109,"11":122,"12":139,"13":158,"14":176,"15":186,"16":204,"17":223,"18":245,"19":267,"20":293,"21":319,"22":347,"23":378,"24":407,"25":438,"26":470,"27":501,"28":536,"29":570,"30":605,"31":639,"32":676,"33":720,"34":748,"35":780,"36":818,"37":854,"38":908,"39":952,"40":996,"42":1084,"44":1177,"46":1269,"48":1363}}},"finishes":{"metal-alu":[{"id":"brushed","name":"Brushed","priceMultiplier":1.0,"studs":false},{"id":"painted","name":"Painted","priceMultiplier":1.0,"studs":false},{"id":"polished","name":"Polished","priceMultiplier":1.75,"studs":true},{"id":"ano-clear","name":"Clear Anodized (Brushed)","priceMultiplier":1.25,"studs":true},{"id":"ano-champagne","name":"Champagne Anodized (Brushed)","priceMultiplier":1.25,"studs":true},{"id":"ano-gold","name":"Gold Anodized (Brushed)","priceMultiplier":1.25,"studs":true},{"id":"ano-ltbronze","name":"Light Bronze Anodized (Brushed)","priceMultiplier":1.25,"studs":true},{"id":"ano-mdbronze","name":"Medium Bronze Anodized (Brushed)","priceMultiplier":1.25,"studs":true},{"id":"ano-dkbronze","name":"Dark Bronze Anodized (Brushed)","priceMultiplier":1.25,"studs":true},{"id":"ano-black","name":"Black Anodized (Brushed)","priceMultiplier":1.25,"studs":true},{"id":"pano-clear","name":"Clear Anodized (Polished)","priceMultiplier":2.0,"studs":true},{"id":"pano-champagne","name":"Champagne Anodized (Polished)","priceMultiplier":2.0,"studs":true},{"id":"pano-gold","name":"Gold Anodized (Polished)","priceMultiplier":2.0,"studs":true},{"id":"pano-ltbronze","name":"Light Bronze Anodized (Polished)","priceMultiplier":2.0,"studs":true},{"id":"pano-mdbronze","name":"Medium Bronze Anodized (Polished)","priceMultiplier":2.0,"studs":true},{"id":"pano-dkbronze","name":"Dark Bronze Anodized (Polished)","priceMultiplier":2.0,"studs":true},{"id":"pano-black","name":"Black Anodized (Polished)","priceMultiplier":2.0,"studs":true}],"metal-ss":[{"id":"ss304b","name":"Brushed (Alloy 304)","priceMultiplier":1.0,"studs":false},{"id":"ss304p","name":"Polished (Alloy 304)","priceMultiplier":1.5,"studs":true},{"id":"ss316b","name":"Brushed (Alloy 316)","priceMultiplier":1.3,"studs":false},{"id":"ss316p","name":"Polished (Alloy 316)","priceMultiplier":1.8,"studs":true}],"metal-brass":[{"id":"brass-b","name":"Brushed Brass","priceMultiplier":1.0,"studs":false},{"id":"bronze-b","name":"Brushed Bronze","priceMultiplier":1.0,"studs":false},{"id":"brass-p","name":"Polished Brass","priceMultiplier":1.5,"studs":true},{"id":"bronze-p","name":"Polished Bronze","priceMultiplier":1.5,"studs":true},{"id":"ox-br-lt","name":"Light Oxidized Brass","priceMultiplier":1.15,"studs":false},{"id":"ox-br-md","name":"Medium Oxidized Brass","priceMultiplier":1.15,"studs":false},{"id":"ox-br-dk","name":"Dark Oxidized Brass","priceMultiplier":1.15,"studs":false},{"id":"ox-bz-lt","name":"Light Oxidized Bronze","priceMultiplier":1.15,"studs":false},{"id":"ox-bz-md","name":"Medium Oxidized Bronze","priceMultiplier":1.15,"studs":false},{"id":"ox-bz-dk","name":"Dark Oxidized Bronze","priceMultiplier":1.15,"studs":false},{"id":"pat-verde-br","name":"Verde Patina Brass","priceMultiplier":1.3,"studs":false},{"id":"pat-turq-br","name":"Turquoise Patina Brass","priceMultiplier":1.3,"studs":false},{"id":"pat-verde-bz","name":"Verde Patina Bronze","priceMultiplier":1.3,"studs":false},{"id":"pat-turq-bz","name":"Turquoise Patina Bronze","priceMultiplier":1.3,"studs":false},{"id":"copper-b","name":"Brushed Copper","priceMultiplier":1.45,"thick":["1/8","1/4","3/8"],"studs":false}],"acrylic":[{"id":"acr-paint","name":"Painted","priceMultiplier":1.0,"studs":false},{"id":"acr-pblack","name":"Pigmented Gloss Black","priceMultiplier":0.8,"thick":["1/8","1/4","3/8","1/2"],"studs":false},{"id":"acr-pwhite","name":"Pigmented Gloss White","priceMultiplier":0.8,"thick":["1/8","1/4","3/8","1/2"],"studs":false},{"id":"acr-clear","name":"Clear Acrylic","priceMultiplier":0.8,"studs":false}],"pvc":[{"id":"pvc-paint","name":"Painted","priceMultiplier":1.0,"studs":false}]},"paints":[{"name":"White","code":"5687","hex":"#f2f4f5"},{"name":"Ivory","code":"2718","hex":"#f0dec7"},{"name":"Desert Sand","code":"4660","hex":"#f2d4c3"},{"name":"Grey","code":"0209","hex":"#9a9ea6"},{"name":"Dove Grey","code":"4310","hex":"#717a86"},{"name":"Safety Green","code":"8090","hex":"#c7d12d"},{"name":"Lemon Yellow","code":"2037","hex":"#fcd819"},{"name":"Yellow","code":"2000","hex":"#fcd61a"},{"name":"Citrus Yellow","code":"0217","hex":"#fcd01f"},{"name":"Sundance Yellow","code":"0218","hex":"#fbc32b"},{"name":"Mango","code":"0254","hex":"#f8a431"},{"name":"Orange","code":"2119","hex":"#f15b48"},{"name":"Red-Orange","code":"2662","hex":"#ec3144"},{"name":"Rampart Orange","code":"0256","hex":"#ee4346"},{"name":"Red","code":"2793","hex":"#d52b43"},{"name":"Brick Red","code":"1875","hex":"#b23043"},{"name":"Black Cherry","code":"2280","hex":"#80282c"},{"name":"Maroon","code":"2240","hex":"#7a2f3e"},{"name":"Magenta","code":"2410","hex":"#d72c91"},{"name":"Purple","code":"2287","hex":"#423d58"},{"name":"Violet Toner","code":"0246","hex":"#5357ae"},{"name":"Midnight Blue","code":"2767","hex":"#383c47"},{"name":"Dark Blue","code":"2050","hex":"#305296"},{"name":"Medium Blue","code":"2860","hex":"#2b57a6"},{"name":"Blue","code":"3000","hex":"#2977c3"},{"name":"Light Blue","code":"2648","hex":"#2c7bc0"},{"name":"Marine Reef Blue","code":"5425","hex":"#95acc7"},{"name":"Teal Blue","code":"3210","hex":"#3492ac"},{"name":"Spring Green","code":"3555","hex":"#189e42"},{"name":"Emerald Green","code":"0222","hex":"#3d8d5f"},{"name":"Federal Green","code":"0259","hex":"#3b6b5b"},{"name":"Light Green","code":"2108","hex":"#395d49"},{"name":"Dark Green","code":"2030","hex":"#3c524c"},{"name":"Hunter Green","code":"2162","hex":"#41474a"},{"name":"Brilliant Gold","code":"0400","hex":"#f9cc94"},{"name":"Metallic Gold","code":"2756","hex":"#cda190"},{"name":"Aztec Gold","code":"0401","hex":"#e6957b"},{"name":"Copper","code":"0253","hex":"#a66773"},{"name":"Aztec Copper","code":"0402","hex":"#bb5659"},{"name":"Brown","code":"2418","hex":"#4e4344"},{"name":"Medium Bronze","code":"0312","hex":"#745d59"},{"name":"Old Copper","code":"0314","hex":"#565055"},{"name":"Duranodic Bronze","code":"3130","hex":"#5c595e"},{"name":"Dark Oxide","code":"1315","hex":"#3f4046"},{"name":"Legacy Bronze","code":"4195","hex":"#46484f"},{"name":"Metallic Silver","code":"8886","hex":"#ceced6"},{"name":"Platinum Grey","code":"8808","hex":"#ceced6"},{"name":"Black","code":"2025","hex":"#313336"}]};
-    var LIST={'metal-alu':D.tables.ALU_LIST,'metal-ss':D.tables.SS_LIST,'metal-brass':D.tables.BRASS_LIST,'acrylic':D.tables.ACR_LIST,'pvc':D.tables.PVC_LIST};
-    var DEALER=0.40,MARKUP=2.50;
-    var THICK={'1/8':.125,'1/4':.25,'3/8':.375,'1/2':.5,'3/4':.75,'1':1,'1-1/2':1.5};
-    var THICK_L={'1/8':'1/8','1/4':'1/4','3/8':'3/8','1/2':'1/2','3/4':'3/4','1':'1','1-1/2':'1 1/2'};
-    var MAT_NAME={'metal-alu':'Aluminum','metal-ss':'Stainless Steel','metal-brass':'Brass/Bronze','acrylic':'Acrylic','pvc':'PVC'};
-    var MAT_NOTES={
-      'metal-alu':'Aluminum: indoor or outdoor. Polished and anodized finishes need stud mounting.',
-      'metal-ss':'Stainless steel: indoor or outdoor. Alloy 316 is best near the ocean. Polished finishes need stud mounting.',
-      'metal-brass':'Brass and bronze: indoor or outdoor. Copper is available up to 3/8" thick. Polished finishes need stud mounting.',
-      'acrylic':'Acrylic: indoor or outdoor. Pigmented black and white are available up to 1/2" thick, clear in every thickness.',
-      'pvc':'PVC: interior only, and painted in any color. Metallic and anodized finishes are not available for PVC.'
-    };
-    var MOUNTS=[
-      {id:'stud-spacer',name:'Stud and Spacer mounting',note:'Included · drill pattern included. Letters float off the wall (most popular).'},
-      {id:'flush-stud',name:'Flush Stud mounting',note:'Included · drill pattern included. Letters sit flat against the wall.'},
-      {id:'vhb-tape',name:'Double sided tape',note:'Interior use only · not for polished or anodized finishes.'},
-      {id:'rail',name:'Rail mount',note:'Custom quote · additional charges apply.',quote:true},
-      {id:'angle',name:'Angle bracket',note:'Custom quote · additional charges apply.',quote:true}
-    ];
-    var FONTS=[
-      {n:'Helvetica Bold',f:"'Arimo'",w:700},{n:'Helvetica Bold Extended',f:"'Archivo Black'",w:400},
-      {n:'Futura Bold',f:"'Jost'",w:700},{n:'Univers 67',f:"'Roboto Condensed'",w:700},
-      {n:'Standard Block',f:"'Oswald'",w:600},{n:'Eurostyle Bold Extended',f:"'Michroma'",w:400,up:true},
-      {n:'Copperplate',f:"'Cinzel'",w:600,up:true},{n:'Times Bold',f:"'Tinos'",w:700},
-      {n:'Garamond Bold',f:"'EB Garamond'",w:700},{n:'Brush Script',f:"'Kaushan Script'",w:400}
-    ];
-    var PAINTED=['painted','acr-paint','pvc-paint'];
-    var blackIdx=Math.max(0,D.paints.map(function(p){return p.name;}).indexOf('Black'));
-    var E={usage:'interior',mat:'metal-alu',fin:'brushed',font:0,thk:'1/2',h:'8',mount:'stud-spacer',install:false,paint:blackIdx,view:'front'};
-
-    var r2=function(x){return Math.round((x+Number.EPSILON)*100)/100;};
-    var sellOf=function(list){return r2(list*(1-DEALER)*MARKUP);};
-    var cents=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});};
-    var SMALL=/^[,.\-–—'’‘]$/;
-    var PRICED=/^[\p{L}\p{N}&@#!?"“”\/()+:;$%*,.\-–—'’‘]$/u;
-    var charMult=function(c){if(/^\s$/.test(c))return 0;if(SMALL.test(c))return .33;if(c!==c.toUpperCase()&&c===c.toLowerCase())return .75;return 1;};
-    var lines=function(){return $$('#line1, #extra-lines input').map(function(i){return i.value.trim();}).filter(Boolean);};
-    var finList=function(){return D.finishes[E.mat].filter(function(f){return !f.thick||f.thick.indexOf(E.thk)>-1;});};
-    var curFin=function(){var l=finList();return l.filter(function(f){return f.id===E.fin;})[0]||l[0];};
-    var curMount=function(){return MOUNTS.filter(function(m){return m.id===E.mount;})[0];};
-    var qty=function(){var q=Math.floor(Number($('#qty').value));return isFinite(q)&&q>=1?Math.min(999,q):1;};
-
-    var priceFor=function(){
-      var m=curMount(),f=curFin();
-      if(E.usage==='exterior'&&E.mat==='pvc')return {quote:'PVC is interior only'};
-      if(E.usage==='exterior'&&E.mount==='vhb-tape')return {quote:'Tape mounting is interior only'};
-      if(m.quote)return {quote:m.name+' is quoted by our team'};
-      if(E.h==='custom')return {quote:'Larger letters are available by custom quote'};
-      var row=LIST[E.mat][E.thk],base=row&&row[E.h];
-      if(!base)return {quote:'This size is quoted by our team'};
-      var text=lines().join(' ');
-      if(FONTS[E.font].up||+E.h===1)text=text.toUpperCase();
-      if(Array.from(text).some(function(c){return !/^\s$/.test(c)&&!PRICED.test(c);}))return {quote:'Special characters and symbols are quoted by our team'};
-      var units=Array.from(text).reduce(function(t,c){return t+charMult(c);},0);
-      if(units<=0)return {empty:true};
-      var list=r2(base*units*f.priceMultiplier);
-      return {sell:sellOf(list)*qty()};
-    };
-
-    // preview colour per finish
-    var HUES={clear:'#C4C8CD',champagne:'#D9C7A0',gold:'#D4AE55',ltbronze:'#A98B66',mdbronze:'#7D5F42',dkbronze:'#4C3828',black:'#2B2B2E'};
-    var mix=function(hex,t){var n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(function(v){return Math.round(t>0?v+(255-v)*t:v*(1+t));});return 'rgb('+c.join(',')+')';};
-    var look=function(id){
-      if(PAINTED.indexOf(id)>-1)return ['paint',D.paints[E.paint].hex];
-      var m=id.match(/^(p?)ano-(.+)$/);if(m)return [m[1]?'polished':'brushed',HUES[m[2]]];
-      return ({brushed:['brushed','#C4C8CD'],polished:['polished','#C9CDD2'],ss304b:['brushed','#C4C8CD'],ss316b:['brushed','#BFC4C9'],ss304p:['polished','#C9CDD2'],ss316p:['polished','#C4C9CE'],
-        'brass-b':['brushed','#CFA94E'],'brass-p':['polished','#D9B45C'],'bronze-b':['brushed','#A9733F'],'bronze-p':['polished','#B07B45'],
-        'ox-br-lt':['brushed','#A88745'],'ox-br-md':['brushed','#7E6230'],'ox-br-dk':['brushed','#4F3D1F'],'ox-bz-lt':['brushed','#8F6A45'],'ox-bz-md':['brushed','#6A4B30'],'ox-bz-dk':['brushed','#3F2D1E'],
-        'pat-verde-br':['patina','#6E9C7E'],'pat-turq-br':['patina','#4DAAA0'],'pat-verde-bz':['patina','#5F8A6E'],'pat-turq-bz':['patina','#469C93'],'copper-b':['brushed','#C2714A'],
-        'acr-pblack':['gloss','#141416'],'acr-pwhite':['gloss','#F5F5F3'],'acr-clear':['clear','#DCE8EE']})[id]||['brushed','#C4C8CD'];
-    };
-    var surface=function(){
-      var l=look(curFin().id),t=l[0],h=l[1],bg;
-      if(t==='brushed')bg='repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,'+mix(h,.45)+' 0%,'+h+' 45%,'+mix(h,.25)+' 58%,'+mix(h,-.3)+' 100%)';
-      else if(t==='polished')bg='linear-gradient(180deg,'+mix(h,.75)+' 0%,'+mix(h,-.2)+' 38%,'+mix(h,.8)+' 50%,'+mix(h,-.45)+' 62%,'+mix(h,.35)+' 100%)';
-      else if(t==='gloss')bg='linear-gradient(180deg,'+mix(h,.3)+' 0%,'+h+' 42%,'+h+' 100%)';
-      else if(t==='patina')bg='radial-gradient(circle at 25% 35%,'+mix(h,.35)+',rgba(0,0,0,0) 40%),radial-gradient(circle at 75% 70%,'+mix(h,-.3)+',rgba(0,0,0,0) 45%),linear-gradient(180deg,'+mix(h,.15)+','+mix(h,-.15)+')';
-      else if(t==='clear')bg='linear-gradient(180deg,rgba(255,255,255,.85),rgba(190,212,224,.55))';
-      else bg='linear-gradient(180deg,'+mix(h,.08)+','+mix(h,-.08)+')';
-      var edge=t==='clear'?'rgba(140,165,180,.7)':mix(h,-.45),n={'1/8':1,'1/4':2,'3/8':2,'1/2':3,'3/4':4,'1':5,'1-1/2':6}[E.thk],fl=[];
-      for(var i=0;i<n;i++)fl.push('drop-shadow(1px 1px 0 '+edge+')');
-      fl.push(E.mount==='stud-spacer'||E.mount==='rail'||E.mount==='angle'?'drop-shadow(6px 10px 9px rgba(0,0,0,.26))':'drop-shadow(2px 4px 4px rgba(0,0,0,.3))');
-      return {bg:bg,filter:fl.join(' ')};
-    };
-
-    // options
-    var fill=function(sel,opts,val){sel.innerHTML=opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===val?' selected':'')+(o[2]?' disabled':'')+'>'+o[1]+'</option>';}).join('');};
-    var syncOptions=function(){
-      var t=LIST[E.mat],thks=Object.keys(t).sort(function(a,b){return THICK[a]-THICK[b];});
-      if(thks.indexOf(E.thk)<0)E.thk=thks.indexOf('1/2')>-1?'1/2':thks[0];
-      fill($('#o-t'),thks.map(function(k){return [k,THICK_L[k]+' inch'];}),E.thk);
-      var hs=Object.keys(t[E.thk]).map(Number).sort(function(a,b){return a-b;});
-      var maxH=hs[hs.length-1];
-      if(E.h!=='custom'&&hs.indexOf(+E.h)<0)E.h=String(hs.reduce(function(p,c){return Math.abs(c-E.h)<Math.abs(p-E.h)?c:p;}));
-      fill($('#o-h'),hs.map(function(h){return [String(h),h+' inch'+(h===1?' (upper case only)':'')];}).concat([['custom','Larger than '+maxH+' inch (custom quote)']]),E.h);
-      var fl=finList();if(!fl.some(function(f){return f.id===E.fin;}))E.fin=fl[0].id;
-      fill($('#o-fin'),fl.map(function(f){return [f.id,f.name+(f.priceMultiplier!==1?' ('+(f.priceMultiplier>1?'+':'')+Math.round((f.priceMultiplier-1)*100)+'%)':'')];}),E.fin);
-      var f=curFin();
-      if(f.studs&&E.mount==='vhb-tape')E.mount='stud-spacer';
-      fill($('#o-mount'),MOUNTS.map(function(m){return [m.id,m.name,m.id==='vhb-tape'&&(f.studs||E.usage==='exterior')];}),E.mount);
-      $('#mat-note').textContent=MAT_NOTES[E.mat];
-      $('#finish-note').textContent=fl.length===1?fl[0].name+' is the only finish for this material. Pick your color below.':fl.length+' finishes available for this material and thickness.';
-      $('#size-note').textContent=thks.length+' thicknesses from '+THICK_L[thks[0]]+'" to '+THICK_L[thks[thks.length-1]]+'". At this thickness, the online calculator covers letters '+hs[0]+'" to '+maxH+'" tall. Larger sizes are available by custom quote.';
-      $('#mount-note').textContent=curMount().note;
-      $('#paint-wrap').hidden=PAINTED.indexOf(E.fin)<0;
-      var p=D.paints[E.paint];$('#paint-name').innerHTML='Paint color: <b>'+p.name+'</b> · '+p.code+'. Need an exact brand color? Mention it in your quote request and we match it at no extra cost.';
-      $$('#paints button').forEach(function(b,i){b.classList.toggle('on',i===E.paint);});
-      $('#o-metal').hidden=E.mat.indexOf('metal')!==0;
-      $$('#o-mat .mcard').forEach(function(b){b.classList.toggle('on',b.dataset.v===(E.mat.indexOf('metal')===0?'metal':E.mat));});
-      $$('#o-metal button').forEach(function(b){b.classList.toggle('on',b.dataset.v===E.mat);});
-      $$('#o-usage button').forEach(function(b){b.classList.toggle('on',b.dataset.v===E.usage);});
-    };
-
-    var update=function(){
-      var fnt=FONTS[E.font],ls=lines(),s=surface(),pv=$('#pv'),stage=$('#stage');
-      var shown=ls.length?ls:['YOUR SIGN'];
-      pv.innerHTML=shown.map(function(l){return '<span class="pv-line"></span>';}).join('');
-      var big=E.h==='custom',hN=big?36:+E.h;
-      var px=Math.min(120,26+hN*4.2);
-      $$('.pv-line',pv).forEach(function(el,i){
-        el.textContent=fnt.up?shown[i].toUpperCase():shown[i];
-        el.style.fontFamily=fnt.f;el.style.fontWeight=fnt.w;el.style.fontSize=px+'px';
-        el.style.backgroundImage=s.bg;el.style.filter=s.filter;el.style.opacity=ls.length?1:.45;
-      });
-      var widest=Math.max.apply(null,$$('.pv-line',pv).map(function(el){return el.scrollWidth;}));
-      var max=stage.clientWidth*.78,maxH=stage.clientHeight*.62/shown.length/1.12;
-      var k=Math.min(1,max/widest,maxH/px);
-      if(k<1)$$('.pv-line',pv).forEach(function(el){el.style.fontSize=Math.max(14,Math.floor(px*k))+'px';});
-      var longest=ls.length?Math.max.apply(null,ls.map(function(l){return l.replace(/\s/g,'').length;})):13,w=Math.round(longest*hN*.65);
-      $('#ruler-h').textContent=big?'custom':'≈'+w+'"'+(w>=48?' ('+(Math.round(w/12*10)/10)+' ft)':'');
-      $('#ruler-v').textContent=big?'custom':E.h+'"';
-      $('#est-cap').textContent=MAT_NAME[E.mat]+' · '+THICK_L[E.thk]+' inch thick · '+curFin().name+' · '+curMount().name;
-      $('#upnote').hidden=!fnt.up;
-      $('#font-name').textContent=fnt.n;var fs=$('#font-sample');fs.style.fontFamily=fnt.f;fs.style.fontWeight=fnt.w;fs.textContent=fnt.up?'ABCDEFG 123':'ABCDEFG abc 123';
-      $$('#font-list button').forEach(function(b,i){b.classList.toggle('on',i===E.font);});
-      var r=priceFor(),tot=$('#total'),btn=$('#add-cart span');
-      E.price=r.sell||0;E.quote=r.quote||'';
-      if(r.quote){tot.className='q';tot.textContent=r.quote+'.';$('#price-note').textContent='Send us your design and we will reply with a price within 1 business day.';btn.textContent='Request a quote';}
-      else if(r.empty){tot.className='';tot.textContent='Add your text';$('#price-note').textContent='Enter your text to see a price';btn.textContent='Add to cart';}
-      else{tot.className='';tot.textContent=cents(r.sell);$('#price-note').textContent='Plus shipping and applicable tax'+(+E.h>=30?' · Oversized shipping applies':'')+' · Confirmed before production';btn.textContent='Add to cart';}
-    };
-    var refresh=function(){syncOptions();update();};
-
-    // wiring
-    $('#line1').addEventListener('input',update);
-    $('#addline').addEventListener('click',function(){
-      var box=$('#extra-lines');if(box.children.length>=2)return;
-      var row=document.createElement('div');row.className='xline';
-      row.innerHTML='<input class="field" type="text" maxlength="40" placeholder="Line '+(box.children.length+2)+'" aria-label="Extra line"><button type="button" aria-label="Remove line"><svg class="i"><use href="#i-close"/></svg></button>';
-      box.appendChild(row);row.querySelector('input').addEventListener('input',update);
-      row.querySelector('button').addEventListener('click',function(){row.remove();$('#addline').hidden=false;update();});
-      $('#addline').hidden=box.children.length>=2;row.querySelector('input').focus();update();
-    });
-    $$('#o-usage button').forEach(function(b){b.addEventListener('click',function(){E.usage=b.dataset.v;refresh();});});
-    $$('#o-mat .mcard').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v;E.mat=v==='metal'?(E.mat.indexOf('metal')===0?E.mat:'metal-alu'):v;refresh();});});
-    $$('#o-metal button').forEach(function(b){b.addEventListener('click',function(){E.mat=b.dataset.v;refresh();});});
-    $('#o-fin').addEventListener('change',function(e){E.fin=e.target.value;refresh();});
-    $('#o-t').addEventListener('change',function(e){E.thk=e.target.value;refresh();});
-    $('#o-h').addEventListener('change',function(e){E.h=e.target.value;refresh();});
-    $('#o-mount').addEventListener('change',function(e){E.mount=e.target.value;refresh();});
-    $$('#o-install button').forEach(function(b){b.addEventListener('click',function(){E.install=b.dataset.v==='yes';$$('#o-install button').forEach(function(x){x.classList.toggle('on',x===b);});});});
-    $('#qty').addEventListener('input',update);
-    $('#qty-dn').addEventListener('click',function(){$('#qty').value=Math.max(1,qty()-1);update();});
-    $('#qty-up').addEventListener('click',function(){$('#qty').value=Math.min(999,qty()+1);update();});
-    $$('.views button').forEach(function(b){b.addEventListener('click',function(){$('#stage').dataset.view=b.dataset.view;$$('.views button').forEach(function(x){x.classList.toggle('on',x===b);});});});
-    $('#paints').innerHTML=D.paints.map(function(p){return '<button type="button" title="'+p.name+' · '+p.code+'" aria-label="'+p.name+'" style="background:'+p.hex+'"></button>';}).join('');
-    $$('#paints button').forEach(function(b,i){b.addEventListener('click',function(){E.paint=i;refresh();});});
-    var dd=$('#fontdd');
-    $('#font-list').innerHTML=FONTS.map(function(f){return '<li><button type="button" role="option"><span>'+f.n+(f.up?'<small>UPPERCASE ONLY</small>':'')+'</span><em style="font-family:'+f.f.replace(/"/g,'')+';font-weight:'+f.w+'">'+(f.up?'ABCDEFG':'ABCDEFG abc')+'</em></button></li>';}).join('');
-    dd.querySelector('button').addEventListener('click',function(){dd.classList.toggle('open');});
-    $$('#font-list button').forEach(function(b,i){b.addEventListener('click',function(){E.font=i;dd.classList.remove('open');update();});});
-    document.addEventListener('click',function(e){if(!dd.contains(e.target))dd.classList.remove('open');});
-    window.addEventListener('resize',update);
-
-    var preset=function(p){if(LIST[p]){E.mat=p;refresh();}};
-    $$('[data-preset]').forEach(function(a){a.addEventListener('click',function(){preset(a.dataset.preset);});});
-
-    refresh();
-    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(update);}
-
-    // ---------- cart ----------
-    var cart=[];
-    var body=document.body;
-    var openCart=function(){body.classList.add('cart-open');};
-    var closeCart=function(){body.classList.remove('cart-open');};
-    $('.cart-btn').addEventListener('click',openCart);
-    $('#cart-close').addEventListener('click',closeCart);
-    $('#scrim').addEventListener('click',closeCart);
-    $('#addon-link').addEventListener('click',closeCart);
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCart();closeM();dd.classList.remove('open');}});
-    var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');};
-    var renderCart=function(){
-      var box=$('#cart-items');
-      if(!cart.length){box.innerHTML='<p class="empty">Your cart is empty. Build your sign letters to get started.</p>';}
-      else{box.innerHTML=cart.map(function(it,i){
-        return '<div class="citem"><div class="thumb"><span style="font-family:'+it.font.replace(/"/g,'')+';font-weight:'+it.weight+';background-image:'+it.bg+';-webkit-background-clip:text;background-clip:text;color:transparent;font-size:'+Math.max(9,Math.min(15,70/Math.max(4,it.text.length)))+'px">'+esc(it.text)+'</span></div><div><strong>Flat cut letters: “'+esc(it.text)+'”</strong><span>'+it.spec+'</span>'+(it.install?'<span>+ Installation quote requested</span>':'')+'<button type="button" data-rm="'+i+'">Remove</button></div><b>'+cents(it.total)+'</b></div>';
-      }).join('');}
-      var sub=cart.reduce(function(t,i){return t+i.total;},0);
-      $('#cart-sub').textContent=cents(sub);
-      var c=$('#cart-count');c.textContent=cart.length;c.classList.add('bump');setTimeout(function(){c.classList.remove('bump');},250);
-      $$('[data-rm]').forEach(function(b){b.addEventListener('click',function(){cart.splice(+b.dataset.rm,1);renderCart();});});
-    };
-    $('#add-cart').addEventListener('click',function(){
-      if(E.quote){location.hash='#contact';return;}
-      if(!E.price){toast('Type your sign text first.');$('#line1').focus();return;}
-      var s=surface(),fnt=FONTS[E.font],q=qty();
-      cart.push({text:lines().join(' / '),total:E.price,bg:s.bg,font:fnt.f,weight:fnt.w,install:E.install,
-        spec:MAT_NAME[E.mat]+' · '+curFin().name+(PAINTED.indexOf(E.fin)>-1?' ('+D.paints[E.paint].name+')':'')+' · '+E.h+'" tall · '+THICK_L[E.thk]+'" thick · '+fnt.n+' · '+curMount().name+' · '+(E.usage==='exterior'?'Exterior':'Interior')+(q>1?' · '+q+' sets':'')});
-      renderCart();openCart();
-    });
-    $('#checkout').addEventListener('click',function(){toast(cart.length?'Checkout opens the secure payment page at launch.':'Your cart is empty.');});
-
-    // ---------- forms ----------
-    var fileLabel=function(inp,lbl,def){inp.addEventListener('change',function(){var n=inp.files.length;lbl.textContent=n?(n+' file'+(n>1?'s':'')+' added'):def;});};
-    fileLabel($('#i-photos'),$('#drop-t'),'Add photos of the wall');
-    fileLabel($('#q-file'),$('#qdrop-t'),'Upload your logo or photos');
-    [['#install-form','#install-card'],['#quote-form','#quote-card']].forEach(function(p){
-      $(p[0]).addEventListener('submit',function(e){e.preventDefault();$(p[1]).classList.add('done');});
-    });
-
-    // ---------- reveal ----------
-    var groups=['.pcard','.svc-item','.pf','.stat','.rev','.city','.factor','.faq details','.form-card'];
-    groups.forEach(function(sel){$$(sel).forEach(function(el,i){el.classList.add('reveal');if(i%4)el.classList.add('d'+(i%4));});});
-    var els=$$('.reveal');
-    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
-    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){
-      if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);
-        setTimeout(function(){t.classList.remove('reveal','d1','d2','d3');},1200);}
-    });},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
-    els.forEach(function(e){io.observe(e);});
-  })();
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>

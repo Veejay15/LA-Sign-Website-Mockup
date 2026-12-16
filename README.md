@@ -8,7 +8,7 @@ Static homepage mockup for client review. **Not the live site.**
 
 ## What this is
 
-A single static page (`index.html` plus `img/` and `fonts/`). No build step, no dependencies.
+Two static pages: the homepage (`index.html`) and the sign letter builder (`custom-sign-letters.html`, served at `/custom-sign-letters` on Vercel), sharing `css/site.css` and `js/site.js`. The builder code and pricing data live in `js/builder.js`, loaded only on the builder page. No build step, no dependencies.
 Open `index.html` locally, or view the Vercel deployment.
 
 ## Working demo pieces
