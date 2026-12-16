@@ -58,6 +58,13 @@
       if($(p[0]))$(p[0]).addEventListener('submit',function(e){e.preventDefault();$(p[1]).classList.add('done');});
     });
 
+    // reviews: show the first lines, full text on request
+    $$('.rev').forEach(function(r){var q=r.querySelector('blockquote');if(!q)return;
+      var b=document.createElement('button');b.type='button';b.className='more';b.textContent='Read full review';
+      q.parentNode.insertBefore(b,q.nextSibling);
+      b.addEventListener('click',function(){var o=r.classList.toggle('open');b.textContent=o?'Show less':'Read full review';});
+      if(q.scrollHeight<=q.clientHeight+2)b.hidden=true;});
+
     // ---------- reveal ----------
     var groups=['.cm','.cred','.case','.prod','.svc-item','.pf','.stat','.rev','.city','.factor','.faq details','.form-card'];
     groups.forEach(function(sel){$$(sel).forEach(function(el,i){el.classList.add('reveal');if(i%4)el.classList.add('d'+(i%4));});});
