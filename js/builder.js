@@ -146,7 +146,7 @@
       E.price=r.sell||0;E.quote=r.quote||'';
       if(r.quote){tot.className='q';tot.textContent=r.quote+'.';$('#price-note').textContent='Send us your design and we will reply with a price within 1 business day.';btn.textContent='Request a quote';}
       else if(r.empty){tot.className='';tot.textContent='Add your text';$('#price-note').textContent='Enter your text to see a price';btn.textContent='Add to cart';}
-      else{tot.className='';tot.textContent=cents(r.sell);$('#price-note').textContent='Plus shipping and applicable tax'+(+E.h>=30?' · Oversized shipping applies':'')+' · Confirmed before production';btn.textContent='Add to cart';}
+      else{tot.className='';tot.textContent=cents(r.sell);$('#price-note').textContent='Plus shipping and applicable tax'+(+E.h>=30?' · Oversized shipping applies':'')+' · Confirmed before production · Estimate valid for 30 days';btn.textContent='Add to cart';}
     };
     var refresh=function(){syncOptions();update();};
 
@@ -221,42 +221,85 @@
     ef.addEventListener('submit',function(e){
       e.preventDefault();var v=$('#est-email').value.trim();
       if(!/^\S+@\S+\.\S+$/.test(v)){toast('Please enter a valid email address.');$('#est-email').focus();return;}
-      ef.hidden=true;toast('Estimate sent to '+v+'. (Mockup: at launch this emails your PDF quote.)');
+      ef.hidden=true;toast('Estimate sent to '+v+'. It is valid for 30 days. (Mockup: at launch this emails your PDF quote.)');
     });
-    var quoteHTML=function(){
-      var d=new Date(),pad=function(n){return (n<10?'0':'')+n;};
-      var no='LASC-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.floor(1000+Math.random()*9000);
-      var fnt=FONTS[E.font],ls=lines();
-      var rows=[['Sign text',ls.length?ls.map(escH).join('<br>'):'Not entered yet'],['Location',E.usage==='exterior'?'Exterior':'Interior'],['Material',MAT_NAME[E.mat]],
-        ['Finish',escH(curFin().name)+(PAINTED.indexOf(E.fin)>-1?' ('+escH(D.paints[E.paint].name)+' · '+D.paints[E.paint].code+')':'')],['Font',escH(fnt.n)],
-        ['Letter height',E.h==='custom'?'Custom size':E.h+' inch'],['Thickness',THICK_L[E.thk]+' inch'],['Mounting',escH(curMount().name)],['Sets',qty()],
-        ['Installation quote','Requested: '+(E.install?'Yes':'No')]];
-      var price=E.quote?'Custom quote: '+escH(E.quote):(E.price?cents(E.price):'Add your text to see a price');
-      var logo=new URL('img/logo-black.png',location.href).href;
-      return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Los Angeles Sign Company quote '+no+'</title><style>'
-        +'@page{size:letter;margin:.6in}body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:0;font-size:13px;line-height:1.5}'
-        +'.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #D84315;padding-bottom:16px}.top img{height:64px}'
-        +'.meta{text-align:right;font-size:12px;color:#555}.meta b{display:block;font-size:20px;color:#111;letter-spacing:.04em}'
-        +'h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:26px 0 8px}table{width:100%;border-collapse:collapse}'
-        +'td{padding:8px 10px;border-bottom:1px solid #e3e1dc;vertical-align:top}td:first-child{width:34%;color:#555}'
-        +'.price{margin-top:22px;background:#0F0F10;color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}'
-        +'.price b{font-size:24px;color:#FF7442}ul{padding-left:18px;color:#333}li{margin-bottom:4px}'
-        +'.foot{margin-top:28px;border-top:1px solid #e3e1dc;padding-top:12px;font-size:12px;color:#555}.draft{color:#B3360E;font-size:11px;margin-top:6px}'
-        +'</style></head><body><div class="top"><img src="'+logo+'" alt="Los Angeles Sign Company"><div class="meta"><b>QUOTE</b>'+no+'<br>'+d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+'</div></div>'
-        +'<h2>Flat cut sign letters</h2><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</table>'
-        +'<div class="price"><span>Estimated price</span><b>'+price+'</b></div>'
-        +'<h2>Notes</h2><ul><li>Estimate only. Plus shipping and applicable tax. Your price is confirmed before production.</li>'
-        +'<li>After you order, our designers email your proof, typically within 2–3 business days. Nothing is made until you approve it.</li>'
-        +'<li>Typical production time is 7–14 business days, depending on material, size, finish, quantity and availability.</li>'
-        +'<li>Installation is quoted separately after we review your site conditions.</li></ul>'
-        +'<div class="foot">Los Angeles Sign Company · 8929 National Blvd, Los Angeles, CA 90034 · (310) 876-0385 · (800) 898-8618 · info@losangelessignco.com'
-        +'<div class="draft">Draft: online pricing is pending approval by Los Angeles Sign Company.</div></div>'
-        +'<script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>';
+    // share link: the design travels inside the link itself (?d=...)
+    var enc=function(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+    var dec=function(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))));};
+    var shareURL=function(){return location.href.split(/[?#]/)[0]+'?d='+enc(snapshot());};
+    $('#share-design').addEventListener('click',function(){
+      var u=shareURL();
+      var done=function(){toast('Link copied. Anyone with the link can open this design.');};
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done,function(){window.prompt('Copy this link to share your design:',u);});}
+      else window.prompt('Copy this link to share your design:',u);
+    });
+    var sd=new URLSearchParams(location.search).get('d');
+    if(sd){try{if(restore(dec(sd)))toast('Shared design loaded. Edit it, save it or order it.');}catch(e){toast('This design link could not be opened.');}}
+
+    // PDF quote: generated in the browser and downloaded as a file (jsPDF loads only when needed)
+    var JSPDF='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    var loadPDF=function(cb){
+      if(window.jspdf)return cb();
+      var sc=document.createElement('script');sc.src=JSPDF;sc.onload=cb;sc.onerror=function(){toast('The PDF tool could not load. Please check your connection.');};
+      document.head.appendChild(sc);
     };
-    window.LASC.quoteHTML=quoteHTML;
+    var logoData=function(cb){
+      var im=new Image();im.onload=function(){try{var cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext('2d').drawImage(im,0,0);cb(cv.toDataURL('image/png'));}catch(e){cb(null);}};
+      im.onerror=function(){cb(null);};im.src='img/logo-black.png';
+    };
+    var plain=function(t){return String(t).replace(/[–—]/g,'-').replace(/[“”]/g,'"').replace(/[‘’]/g,"'");};
+    var quoteData=function(){
+      var d=new Date(),pad=function(n){return (n<10?'0':'')+n;},until=new Date(d.getTime()+30*864e5);
+      var fmt=function(x){return x.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});};
+      var fnt=FONTS[E.font],ls=lines();
+      return {no:'LASC-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+Math.floor(1000+Math.random()*9000),
+        date:fmt(d),until:fmt(until),link:shareURL(),
+        price:E.quote?'Custom quote':(E.price?cents(E.price):'Add your text to see a price'),quoteReason:E.quote||'',
+        rows:[['Sign text',ls.length?ls.join(' / '):'Not entered yet'],['Location',E.usage==='exterior'?'Exterior':'Interior'],['Material',MAT_NAME[E.mat]],
+          ['Finish',curFin().name+(PAINTED.indexOf(E.fin)>-1?' ('+D.paints[E.paint].name+' '+D.paints[E.paint].code+')':'')],['Font',fnt.n],
+          ['Letter height',E.h==='custom'?'Custom size':E.h+' inch'],['Thickness',THICK_L[E.thk]+' inch'],['Mounting',curMount().name],['Sets',String(qty())],
+          ['Installation quote','Requested: '+(E.install?'Yes':'No')]]};
+    };
+    window.LASC.quoteData=quoteData;
+    var buildPDF=function(q,logo){
+      var doc=new window.jspdf.jsPDF({unit:'pt',format:'letter'}),W=612,M=48,y;
+      if(logo)doc.addImage(logo,'PNG',M,40,92,62.5);else{doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('LOS ANGELES SIGN COMPANY',M,70);}
+      doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(17,17,17);doc.text('QUOTE',W-M,58,{align:'right'});
+      doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(85,85,85);
+      doc.text(q.no,W-M,74,{align:'right'});doc.text('Issued '+q.date,W-M,88,{align:'right'});
+      doc.setFont('helvetica','bold');doc.setTextColor(179,54,14);doc.text('Valid until '+q.until,W-M,102,{align:'right'});
+      doc.setDrawColor(216,67,21);doc.setLineWidth(2.5);doc.line(M,116,W-M,116);
+      y=146;doc.setTextColor(17,17,17);doc.setFontSize(12);doc.text('FLAT CUT SIGN LETTERS',M,y);y+=14;
+      doc.setFontSize(10.5);doc.setLineWidth(.6);doc.setDrawColor(227,225,220);
+      q.rows.forEach(function(r){
+        var v=doc.splitTextToSize(plain(r[1]),W-M-200),h=Math.max(1,v.length)*13+12;
+        doc.setFont('helvetica','normal');doc.setTextColor(100,100,100);doc.text(r[0],M+8,y+17);
+        doc.setTextColor(17,17,17);doc.text(v,200,y+17);y+=h;doc.line(M,y,W-M,y);
+      });
+      y+=18;doc.setFillColor(15,15,16);doc.rect(M,y,W-2*M,46,'F');
+      doc.setTextColor(255,255,255);doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text('Estimated price',M+16,y+28);
+      doc.setFont('helvetica','bold');doc.setFontSize(q.quoteReason?13:20);doc.setTextColor(255,116,66);doc.text(plain(q.price),W-M-16,y+30,{align:'right'});
+      y+=46;
+      if(q.quoteReason){y+=16;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(85,85,85);doc.text(plain(q.quoteReason)+'. We will reply with a price within 1 business day.',M,y);}
+      y+=30;doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(17,17,17);doc.text('NOTES',M,y);y+=8;
+      doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(51,51,51);
+      ['This estimate is valid for 30 days, until '+q.until+'. Plus shipping and applicable tax. Your price is confirmed before production.',
+       'After you order, our designers email your proof, typically within 2-3 business days. Nothing is made until you approve it.',
+       'Typical production time is 7-14 business days, depending on material, size, finish, quantity and availability.',
+       'Installation is quoted separately after we review your site conditions.'].forEach(function(t){
+        var l=doc.splitTextToSize(t,W-2*M-14);y+=14;doc.text('-',M,y);doc.text(l,M+12,y);y+=(l.length-1)*13;
+      });
+      y+=26;doc.setFontSize(10);doc.setTextColor(17,17,17);doc.text('Open or edit this design online:',M,y);
+      doc.setTextColor(179,54,14);doc.textWithLink('View your design',M+160,y,{url:q.link});
+      doc.setDrawColor(227,225,220);doc.line(M,724,W-M,724);
+      doc.setFontSize(9);doc.setTextColor(85,85,85);
+      doc.text('Los Angeles Sign Company  |  8929 National Blvd, Los Angeles, CA 90034',M,738);
+      doc.text('(310) 876-0385  |  (800) 898-8618  |  info@losangelessignco.com',M,751);
+      doc.setTextColor(179,54,14);doc.text('Draft: online pricing is pending approval by Los Angeles Sign Company.',M,766);
+      return doc;
+    };
+    window.LASC.buildPDF=function(cb){loadPDF(function(){logoData(function(lg){var q=quoteData();cb(buildPDF(q,lg),q);});});};
     $('#pdf-quote').addEventListener('click',function(){
-      var w=window.open('','_blank');
-      if(!w){toast('Please allow pop-ups to download your PDF quote.');return;}
-      w.document.open();w.document.write(quoteHTML());w.document.close();
+      window.LASC.buildPDF(function(doc,q){doc.save('Los-Angeles-Sign-Company-Quote-'+q.no+'.pdf');toast('Your PDF quote is downloading. It is valid for 30 days.');});
     });
 })();

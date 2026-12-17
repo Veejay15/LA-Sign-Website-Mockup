@@ -713,7 +713,7 @@
   .svc-head + .svc-grid{margin-top:22px;}
 
   /* builder: save, email, PDF actions */
-  .est-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+  .est-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;}
   .est-actions button{min-height:42px;padding:6px 8px;border:1px solid var(--line);background:var(--white);border-radius:2px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border-color .2s;}
   .est-actions button:hover{border-color:var(--ink);}
   .est-actions svg.i{width:15px;height:15px;color:var(--orange-dk);}
